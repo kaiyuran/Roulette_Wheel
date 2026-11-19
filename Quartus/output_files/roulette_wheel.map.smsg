@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at display.v(92): object "BALL_X" differs only in case from object "ball_x" in the same scope File: C:/Users/chris/Documents/GitHub/Roulette_Wheel/Quartus/display.v Line: 92
+Info (10281): Verilog HDL Declaration information at display.v(93): object "BALL_Y" differs only in case from object "ball_y" in the same scope File: C:/Users/chris/Documents/GitHub/Roulette_Wheel/Quartus/display.v Line: 93

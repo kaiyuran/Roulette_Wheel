@@ -1,0 +1,6 @@
+
+State Machine - |roulette_wheel|display:DIS|ball_draw:BD|state
+Name state.BG state.DONE state.BALL 
+state.BG 0 0 0 
+state.BALL 1 0 1 
+state.DONE 1 1 0 

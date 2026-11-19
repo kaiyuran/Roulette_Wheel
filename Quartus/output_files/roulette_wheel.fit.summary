@@ -1,0 +1,20 @@
+Fitter Status : Successful - Wed Nov 18 21:07:20 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : roulette_wheel
+Top-level Entity Name : roulette_wheel
+Family : Cyclone V
+Device : 5CSEMA5F31C6
+Timing Models : Final
+Logic utilization (in ALMs) : 171 / 32,070 ( < 1 % )
+Total registers : 69
+Total pins : 75 / 457 ( 16 % )
+Total virtual pins : 0
+Total block memory bits : 1,870,848 / 4,065,280 ( 46 % )
+Total RAM Blocks : 230 / 397 ( 58 % )
+Total DSP Blocks : 1 / 87 ( 1 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 1 / 6 ( 17 % )
+Total DLLs : 0 / 4 ( 0 % )

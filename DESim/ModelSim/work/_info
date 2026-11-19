@@ -1,0 +1,115 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/ModelSim
+vaddress_translator
+Z1 !s110 1795044877
+!i10b 1
+!s100 9AKXHG<nbfg_@:^;NAR[M2
+In>VLDSCXDT9mYe]Ue9M0f1
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1795043514
+Z4 8../vga_demo.v
+Z5 F../vga_demo.v
+L0 130
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1795044877.000000
+Z8 !s107 ../resolution.v|testbench.v|../vga_demo.v|../object_mem.v|
+Z9 !s90 -reportprogress|300|+incdir+..|../object_mem.v|../vga_demo.v|testbench.v|
+!i113 1
+Z10 !s92 +incdir+..
+Z11 tCvgOpt 0
+vhex7seg
+R1
+!i10b 1
+!s100 D@=^D<ZP40doENhB=Cmd:1
+Ihj4La@=7P==8S7QR9U72W1
+R2
+R0
+R3
+R4
+R5
+L0 89
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vobject_mem
+R1
+!i10b 1
+!s100 @f_DG]2W8da7CHnQGf^;51
+IeOA^@@inW_dBBa6Po5CFa1
+R2
+R0
+w1795042936
+8../object_mem.v
+F../object_mem.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vtb_vga_demo
+R1
+!i10b 1
+!s100 fnCCeNG^dH3dli;<:0kcd1
+IH9HHQeMZB1cgPWi2fC@Pz1
+R2
+R0
+w1795044726
+8testbench.v
+Ftestbench.v
+L0 3
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vvga_demo
+R1
+!i10b 1
+!s100 g<eeb3V4?MCenaKNkjJo52
+Ij1PhbQB@`f5_h7nhKe=LJ1
+R2
+R0
+R3
+R4
+R5
+L0 13
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
