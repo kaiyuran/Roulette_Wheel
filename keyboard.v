@@ -2,6 +2,7 @@
 module keyboard (
     // Inputs
     input CLOCK_50,
+    input [3:0] SW,
 
     // Bidirectionals
     inout PS2_CLK,
@@ -92,18 +93,6 @@ module keyboard (
         KEY_KP_8 = 8'h75,
         KEY_KP_9 = 8'h7D;
 
-    // State Machine States
-    parameter [2:0]
-        IDLE         = 3'd0,
-        BET_AMOUNT   = 3'd1,
-        NUMBER_BET   = 3'd2,
-        NAME_ENTRY   = 3'd3,
-        SUBMIT       = 3'd4;
-
-
-
-
-
     /*****************************************************************************
  *                 Internal Wires and Registers Declarations                 *
  *****************************************************************************/
@@ -111,56 +100,150 @@ module keyboard (
     // Internal Wires
     wire [ 7:0] ps2_key_data;
     wire        ps2_key_pressed;
-    wire [15:0] ascii_char;
-    wire        ascii_valid;
-
-
     // Internal Registers
     reg  [ 7:0] curr_data_recieved;
     reg  [ 7:0] last_data_received;
     reg         unique_key_pressed;
 
 
+    // Fsm IO
 
 
+    wire        reset;
+    wire        command_valid;
+    wire [ 2:0] command_type;
+    wire [31:0] bet_amount;
+    wire [ 5:0] selected_number;
+    wire [31:0] player_name;
 
+    wire [6:0] bet_hex0, bet_hex1, bet_hex2, bet_hex3, bet_hex4, bet_hex5, bet_hex6, bet_hex7;
+    wire [6:0] num_hex0, num_hex1;
+    wire [6:0] name_char0, name_char1, name_char2, name_char3;
+    reg [6:0] hex0_mux, hex1_mux, hex2_mux, hex3_mux, hex4_mux, hex5_mux, hex6_mux, hex7_mux;
 
-    // State Machine Registers
+    // SW = 0 resets the keyboard logic.
+    assign reset = (SW == 4'd0);
+    assign HEX0  = hex0_mux;
+    assign HEX1  = hex1_mux;
+    assign HEX2  = hex2_mux;
+    assign HEX3  = hex3_mux;
+    assign HEX4  = hex4_mux;
+    assign HEX5  = hex5_mux;
+    assign HEX6  = hex6_mux;
+    assign HEX7  = hex7_mux;
+
 
     /*****************************************************************************
  *                         Finite State Machine(s)                           *
  *****************************************************************************/
+
+    Keyboard_Command_FSM Command_FSM (
+        .CLOCK_50(CLOCK_50),
+        .reset(reset),
+        .unique_key_pressed(unique_key_pressed),
+        .last_data_received(last_data_received),
+        .command_valid(command_valid),
+        .command_type(command_type),
+        .bet_amount(bet_amount),
+        .selected_number(selected_number),
+        .player_name(player_name)
+    );
+
+
+    // verilog_format: off
+    // SW = 1: Bet amount in hex
+    hex_to_7seg Bet0 (bet_amount[ 3: 0], bet_hex0);
+    hex_to_7seg Bet1 (bet_amount[ 7: 4], bet_hex1);
+    hex_to_7seg Bet2 (bet_amount[11: 8], bet_hex2);
+    hex_to_7seg Bet3 (bet_amount[15:12], bet_hex3);
+    hex_to_7seg Bet4 (bet_amount[19:16], bet_hex4);
+    hex_to_7seg Bet5 (bet_amount[23:20], bet_hex5);
+    hex_to_7seg Bet6 (bet_amount[27:24], bet_hex6);
+    hex_to_7seg Bet7 (bet_amount[31:28], bet_hex7);
+
+    // SW = 2: Selected number in hex
+    hex_to_7seg Number0 (selected_number[ 3: 0], num_hex0);
+    hex_to_7seg Number1 ({3'b0, selected_number[4]}, num_hex1);
+
+    // SW = 3: Player name in ASCII
+    displayAscii Name0 (player_name[ 7: 0],name_char0);
+    displayAscii Name1 (player_name[15: 8],name_char1);
+    displayAscii Name2 (player_name[23:16],name_char2);
+    displayAscii Name3 (player_name[31:24],name_char3);
+
+    // Display selector. SW = 0 is reset; unused switch values blank the HEXs.
+    always @(*) begin
+
+        //reset all hex displays
+        hex0_mux = 7'b1111111;
+        hex1_mux = 7'b1111111;
+        hex2_mux = 7'b1111111;
+        hex3_mux = 7'b1111111;
+        hex4_mux = 7'b1111111;
+        hex5_mux = 7'b1111111;
+        hex6_mux = 7'b1111111;
+        hex7_mux = 7'b1111111;
+
+        case (SW)
+            4'd1: begin
+                hex0_mux = bet_hex0;
+                hex1_mux = bet_hex1;
+                hex2_mux = bet_hex2;
+                hex3_mux = bet_hex3;
+                hex4_mux = bet_hex4;
+                hex5_mux = bet_hex5;
+                hex6_mux = bet_hex6;
+                hex7_mux = bet_hex7;
+            end
+            4'd2: begin
+                hex0_mux = num_hex0;
+                hex1_mux = num_hex1;
+            end
+            4'd3: begin
+                hex0_mux = name_char0;
+                hex1_mux = name_char1;
+                hex2_mux = name_char2;
+                hex3_mux = name_char3;
+            end
+        endcase
+    end
+
+
     // only pulses unique_key_pressed for one clock cycle when a key is released, and stores the released key's code in last_data_received
     always @(posedge CLOCK_50) begin
-        unique_key_pressed <= 1'b0;  // default: pulse is off
+        if (reset) begin
+            unique_key_pressed <= 1'b0;
+            curr_data_recieved <= 8'h00;
+            last_data_received <= 8'h00;
+        end else begin
+            unique_key_pressed <= 1'b0;  // default: pulse is off
 
-        if (ps2_key_pressed == 1'b1) begin
+            if (ps2_key_pressed == 1'b1) begin
+                // If the previous byte was F0, this byte is the released key.
+                if (curr_data_recieved == KEY_KEYUP) begin
+                    unique_key_pressed <= 1'b1;
+                    last_data_received <= ps2_key_data;
+                end
 
-            // currData is byte before ps2_key_data, so if currData is KEY_KEYUP, then the next byte is the key that was released
-            if (curr_data_recieved == KEY_KEYUP) begin
-                unique_key_pressed <= 1'b1;
-                last_data_received <= ps2_key_data;
+                curr_data_recieved <= ps2_key_data;
             end
-
-            // Remember the newest raw byte for the next received byte.
-            curr_data_recieved <= ps2_key_data;
         end
     end
 
-    ALL_Key_To_ASCII ASCII_Decoder (
-        last_data_received,
-        ascii_char,
-        ascii_valid
-    );
+    // ALL_Key_To_ASCII ASCII_Decoder (
+    //     last_data_received,
+    //     ascii_char,
+    //     ascii_valid
+    // );
 
-    displayAscii display_ascii0 (
-        ascii_char[7:0],
-        HEX0
-    );
-    displayAscii display_ascii1 (
-        ascii_char[15:8],
-        HEX1
-    );
+    // displayAscii display_ascii0 (
+    //     ascii_char[7:0],
+    //     HEX0
+    // );
+    // displayAscii display_ascii1 (
+    //     ascii_char[15:8],
+    //     HEX1
+    // );
 
 
     /*****************************************************************************
@@ -180,7 +263,7 @@ module keyboard (
     PS2_Controller PS2 (
         // Inputs
         .CLOCK_50(CLOCK_50),
-        .reset   (0),
+        .reset   (reset),
 
         // Bidirectionals
         .PS2_CLK(PS2_CLK),
@@ -202,9 +285,9 @@ module digit_decoder (
 );
     always @(*) begin
         case (key_code)
-            8'h45:   digit = 4'd0;  // KEY_0
-            8'h16:   digit = 4'd1;  // KEY_1
-            8'h1E:   digit = 4'd2;  // KEY_2
+            8'h45:   digit = 4'd0;
+            8'h16:   digit = 4'd1;
+            8'h1E:   digit = 4'd2;
             8'h26:   digit = 4'd3;
             8'h25:   digit = 4'd4;
             8'h2E:   digit = 4'd5;
@@ -212,10 +295,42 @@ module digit_decoder (
             8'h3D:   digit = 4'd7;
             8'h3E:   digit = 4'd8;
             8'h46:   digit = 4'd9;
-            default: digit = 4'hF;  // not a digit
+            default: digit = 4'hF;
         endcase
     end
 endmodule
+
+
+// Convert hex digit to 7-segment display code
+module hex_to_7seg (
+    input  wire [3:0] hex_value,
+    output reg  [6:0] segments
+);
+
+    always @(*) begin
+        case (hex_value)
+            4'h0: segments = 7'b1000000;
+            4'h1: segments = 7'b1111001;
+            4'h2: segments = 7'b0100100;
+            4'h3: segments = 7'b0110000;
+            4'h4: segments = 7'b0011001;
+            4'h5: segments = 7'b0010010;
+            4'h6: segments = 7'b0000010;
+            4'h7: segments = 7'b1111000;
+            4'h8: segments = 7'b0000000;
+            4'h9: segments = 7'b0010000;
+            4'hA: segments = 7'b0001000;
+            4'hB: segments = 7'b0000011;
+            4'hC: segments = 7'b1000110;
+            4'hD: segments = 7'b0100001;
+            4'hE: segments = 7'b0000110;
+            4'hF: segments = 7'b0001110;
+            default: segments = 7'b1111111;
+        endcase
+    end
+
+endmodule
+
 
 
 // Converts All PS2 codes to ASCII character.
@@ -289,26 +404,6 @@ module ALL_Key_To_ASCII (
             KEY_D: ascii_char = " D";
             KEY_E: ascii_char = " E";
             KEY_F: ascii_char = " F";
-            KEY_G: ascii_char = " G";
-            KEY_H: ascii_char = " H";
-            KEY_I: ascii_char = " I";
-            KEY_J: ascii_char = " J";
-            KEY_K: ascii_char = " K";
-            KEY_L: ascii_char = " L";
-            KEY_M: ascii_char = " M";
-            KEY_N: ascii_char = " N";
-            KEY_O: ascii_char = " O";
-            KEY_P: ascii_char = " P";
-            KEY_Q: ascii_char = " Q";
-            KEY_R: ascii_char = " R";
-            KEY_S: ascii_char = " S";
-            KEY_T: ascii_char = " T";
-            KEY_U: ascii_char = " U";
-            KEY_V: ascii_char = " V";
-            KEY_W: ascii_char = " W";
-            KEY_X: ascii_char = " X";
-            KEY_Y: ascii_char = " Y";
-            KEY_Z: ascii_char = " Z";
             KEY_0: ascii_char = " 0";
             KEY_1: ascii_char = " 1";
             KEY_2: ascii_char = " 2";
@@ -329,8 +424,8 @@ module ALL_Key_To_ASCII (
             KEY_KP_7: ascii_char = " 7";
             KEY_KP_8: ascii_char = " 8";
             KEY_KP_9: ascii_char = " 9";
-            KEY_ENTER: ascii_char = "EN";
-            KEY_BKSP: ascii_char = "BK";
+            KEY_ENTER: ascii_char = "E ";
+            KEY_BKSP: ascii_char = "B ";
 
             default: ascii_valid = 1'b0;
         endcase
