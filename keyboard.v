@@ -14,9 +14,7 @@ module keyboard (
     output [6:0] HEX2,
     output [6:0] HEX3,
     output [6:0] HEX4,
-    output [6:0] HEX5,
-    output [6:0] HEX6,
-    output [6:0] HEX7
+    output [6:0] HEX5
 
 );
 
@@ -116,10 +114,10 @@ module keyboard (
     wire [ 5:0] selected_number;
     wire [31:0] player_name;
 
-    wire [6:0] bet_hex0, bet_hex1, bet_hex2, bet_hex3, bet_hex4, bet_hex5, bet_hex6, bet_hex7;
+    wire [6:0] bet_hex0, bet_hex1, bet_hex2, bet_hex3, bet_hex4, bet_hex5;
     wire [6:0] num_hex0, num_hex1;
     wire [6:0] name_char0, name_char1, name_char2, name_char3;
-    reg [6:0] hex0_mux, hex1_mux, hex2_mux, hex3_mux, hex4_mux, hex5_mux, hex6_mux, hex7_mux;
+    reg [6:0] hex0_mux, hex1_mux, hex2_mux, hex3_mux, hex4_mux, hex5_mux;
 
     // SW = 0 resets the keyboard logic.
     assign reset = (SW == 4'd0);
@@ -129,8 +127,6 @@ module keyboard (
     assign HEX3  = hex3_mux;
     assign HEX4  = hex4_mux;
     assign HEX5  = hex5_mux;
-    assign HEX6  = hex6_mux;
-    assign HEX7  = hex7_mux;
 
 
     /*****************************************************************************
@@ -158,8 +154,6 @@ module keyboard (
     hex_to_7seg Bet3 (bet_amount[15:12], bet_hex3);
     hex_to_7seg Bet4 (bet_amount[19:16], bet_hex4);
     hex_to_7seg Bet5 (bet_amount[23:20], bet_hex5);
-    hex_to_7seg Bet6 (bet_amount[27:24], bet_hex6);
-    hex_to_7seg Bet7 (bet_amount[31:28], bet_hex7);
 
     // SW = 2: Selected number in hex
     hex_to_7seg Number0 (selected_number[ 3: 0], num_hex0);
@@ -181,8 +175,6 @@ module keyboard (
         hex3_mux = 7'b1111111;
         hex4_mux = 7'b1111111;
         hex5_mux = 7'b1111111;
-        hex6_mux = 7'b1111111;
-        hex7_mux = 7'b1111111;
 
         case (SW)
             4'd1: begin
@@ -192,8 +184,6 @@ module keyboard (
                 hex3_mux = bet_hex3;
                 hex4_mux = bet_hex4;
                 hex5_mux = bet_hex5;
-                hex6_mux = bet_hex6;
-                hex7_mux = bet_hex7;
             end
             4'd2: begin
                 hex0_mux = num_hex0;
