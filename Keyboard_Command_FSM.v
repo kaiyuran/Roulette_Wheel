@@ -12,15 +12,17 @@ This FSM has the following states:
 
 
 module Keyboard_Command_FSM (
-    input             CLOCK_50,
-    input             reset,               // Active High
-    input             unique_key_pressed,
-    input      [ 7:0] last_data_received,  // Key Pressed
-    output reg        command_valid,
-    output reg [ 2:0] command_type,
-    output reg [31:0] bet_amount,
-    output reg [ 5:0] selected_number,
-    output reg [31:0] player_name
+    input              CLOCK_50,
+    input              reset,               // Active High
+    input              unique_key_pressed,
+    input       [ 7:0] last_data_received,  // Key Pressed
+    output reg         command_valid,
+    output reg  [ 2:0] command_type,
+    output reg  [31:0] bet_amount,
+    output reg  [ 5:0] selected_number,
+    output reg  [31:0] player_name,
+    output wire [ 1:0] typing_kind,
+    output wire [ 2:0] typing_name_length
 );
 
     parameter [7:0]
@@ -53,6 +55,12 @@ module Keyboard_Command_FSM (
 
     reg  [2:0] state;
     reg  [2:0] next_state;
+    // 0 = no, 1 = bet amount, 2 = bet number, 3 = name
+    assign typing_kind = (state == STATE_BET_AMOUNT) ? 2'd1 :
+                         (state == STATE_NUMBER_BET) ? 2'd2 :
+                         (state == STATE_ENTER_NAME) ? 2'd3 : 2'd0;
+    assign typing_name_length = player_name_tick;
+
     reg  [2:0] player_name_tick;  // Tick counter for player name max 4
     reg        number_started;
     reg  [7:0] pending_command;  // Store previous command key pressed thats read when enter pressed
