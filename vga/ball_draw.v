@@ -805,7 +805,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done);
                         // ----- Acceleration logic ------
                         speed_adj <= speed_adj + acceleration;
                         
-                        if (revolution_counter > 2) begin
+                        if (revolution_counter > 3) begin
                             if (jerk_count == JERK_STEPS - 1) begin
                                 jerk_count <= 0;
                                 if (acceleration < MAX_ACCELERATION)
