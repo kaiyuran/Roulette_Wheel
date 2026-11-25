@@ -1,4 +1,5 @@
-module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot, spinning, winning_number, spin_done);
+module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, 
+VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done);
     parameter nX = 9; // VGA x bitwidth
     parameter nY = nX - 1;
 
@@ -11,15 +12,16 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
     input wire CLOCK_50;            // DE-series board 50 MHz Clock
     input wire [9:0] SW;
     input wire [3:0] KEY;
-    input Resetn;
-    input wire spinning;
+    input wire Resetn;
     input wire [5:0] winning_number;
-    output reg spin_done;
+    input start_spin;
     output wire [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
     output wire [nX-1:0] VGA_X;     // VGA column
     output wire [nY-1:0] VGA_Y;     // VGA row
     output wire [8:0] VGA_COLOR;   // VGA pixel colour (24-bit color)
     output wire plot;               // Pixel is drawn plot = 1
+    output wire spin_done;
+
 
     reg [nX-1:0] x_add;     // used when displaying MIF from memory
     reg [nY-1:0] y_add;     // used when displaying MIF from memory
@@ -27,9 +29,6 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
     wire [8:0] MIF_color;  // used when displaying MIF from memory
     wire [3:0] num_tens;
     wire [3:0] num_ones;
-
-    //todo make spin_done
-
 
     // ------------------------------------------------------
 
@@ -42,8 +41,17 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
     hex7seg H4 (num_tens, HEX4);
     
     assign HEX2 = 7'b1111111;
-    wire [5:0] stop_number = winning_number;
-    bin6_to_bcd B1 (stop_number, num_tens, num_ones);
+    bin6_to_bcd B1 (winning_number, num_tens, num_ones);
+
+    // spin_done: 1-clock pulse on the clock the animation goes DRAW -> IDLE
+    reg [1:0] ani_prev;
+    always @(posedge CLOCK_50) begin
+        if (Resetn == 0)
+            ani_prev <= IDLE;
+        else
+            ani_prev <= ani_state;
+    end
+    assign spin_done = (ani_prev == DRAW) && (ani_state == IDLE);
 
     // Ball animation variable declarations
     reg [7:0] angle = 8'b0;
@@ -75,7 +83,6 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
             y_add <= 'b0;
             bx <= 3'd0;
             by <= 3'd0;
-            spin_done <= 1'b0;
         end
         else
             case (draw_state)
@@ -123,7 +130,7 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
 
                 DONE:
                     if (ani_state == DRAW)
-                        draw_state <= BALL;
+                        draw_state <= ERASE;
 
                 default: draw_state <= DONE;
             endcase
@@ -748,13 +755,17 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
         endcase
     endfunction
 
-    reg [28:0] spin_counter = 0;
-    reg [3:0] revolution_counter = 0;
-    reg [8:0] stop_angle;
-    parameter SPIN_TICK = 28'd195312;
-    parameter SLOW_FACTOR = 19'd9766;
-    parameter STOP_FACTOR = 8'd40;
-    reg [28:0] speed_adj = 0;
+    reg [31:0] spin_counter = 0;
+    reg [3:0]  revolution_counter = 0;
+    reg [8:0]  stop_angle;
+    reg [5:0]  jerk_count = 0;                // steps since the last jerk
+    parameter SPIN_TICK            = 195312;  // ~1 turn/s at the start (board)
+    parameter INITIAL_ACCELERATION = 500;     // tune for the board
+    parameter JERK_FACTOR          = 2;
+    parameter JERK_STEPS           = 32;      // multiply acceleration every 32 steps
+    parameter MAX_ACCELERATION     = 50000;   // cap so it can't overflow
+    reg [31:0] speed_adj;
+    reg [31:0] acceleration;
     
     hex7seg H5 (revolution_counter, HEX5);
 
@@ -765,26 +776,45 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
             spin_counter <= 0;
             revolution_counter <= 0;
             speed_adj <= 0;
+            acceleration <= INITIAL_ACCELERATION;
+            jerk_count <= 0;
         end
         else begin
             case(ani_state)
                 IDLE: begin 
-                    if (spinning) begin
+                    if (KEY[1] == 0 || start_spin) begin
                         ani_state <= DRAW;
                         spin_counter <= 0;
                         revolution_counter <= 0;
                         speed_adj <= 0;
+                        acceleration <= INITIAL_ACCELERATION;
+                        jerk_count <= 0;
                     end
                 end
                 DRAW: begin
-                    stop_angle <= num_to_angle(stop_number);
+                    stop_angle <= num_to_angle(winning_number);
 
-                    if (revolution_counter == 2 && angle == stop_angle) // 67
+                    if (revolution_counter == 4 && angle == stop_angle) begin
+                    // if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
                         ani_state <= IDLE;
+                    end
                     else if (spin_counter == SPIN_TICK + speed_adj && draw_state == ERASE
                        && bx == 2*R_ball && by == 2*R_ball) begin
                         spin_counter <= 0;
-                        speed_adj <= speed_adj + SLOW_FACTOR;
+                        
+                        // ----- Acceleration logic ------
+                        speed_adj <= speed_adj + acceleration;
+                        
+                        if (revolution_counter > 2) begin
+                            if (jerk_count == JERK_STEPS - 1) begin
+                                jerk_count <= 0;
+                                if (acceleration < MAX_ACCELERATION)
+                                    acceleration <= acceleration * JERK_FACTOR;
+                            end
+                            else
+                                jerk_count <= jerk_count + 1;
+                        end
+                        // -------------------------------
                         if (angle == 8'd255) 
                             angle <= 8'b0;
                         else if (angle == 8'd190) begin
@@ -799,8 +829,16 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
                     else if (spin_counter != SPIN_TICK + speed_adj)
                         spin_counter <= spin_counter + 1;
                     
-                    if (KEY[2] == 0)
+                    if (KEY[2] == 0 && draw_state == ERASE && 
+                    bx == 2*R_ball && by == 2*R_ball) begin
+                        angle <= 8'd191;
                         ani_state <= IDLE;
+                        spin_counter <= 0;
+                        revolution_counter <= 0;
+                        speed_adj <= 0;
+                        acceleration <= INITIAL_ACCELERATION;
+                    end
+
                 end
 
                 default: ani_state <= IDLE;
@@ -808,5 +846,4 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
         end
     end
     // ----------------------------------------------
-
 endmodule

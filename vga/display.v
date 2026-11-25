@@ -71,7 +71,7 @@ module display (
         .VGA_COLOR(color),
         .plot(write),
 
-        .spinning(spinning),
+        .start_spin(spinning),
         .winning_number(winning_number),
         .spin_done(spin_done)
     );

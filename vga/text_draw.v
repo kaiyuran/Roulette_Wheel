@@ -1,3 +1,2 @@
-
-module text_draw()
+module text_draw();
 endmodule
