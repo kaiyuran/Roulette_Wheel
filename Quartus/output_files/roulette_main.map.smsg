@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at ball_draw.v(68): object "BALL_X" differs only in case from object "ball_x" in the same scope File: C:/Users/pengziq2/Roulette_Wheel/vga/ball_draw.v Line: 68
+Info (10281): Verilog HDL Declaration information at ball_draw.v(69): object "BALL_Y" differs only in case from object "ball_y" in the same scope File: C:/Users/pengziq2/Roulette_Wheel/vga/ball_draw.v Line: 69
