@@ -65,3 +65,14 @@ module hex7seg (hex, display);
             4'hF: display = 7'b0001110;
         endcase
 endmodule
+
+module bin6_to_bcd (
+    input  wire [5:0] bin_in,   // 6-bit input (0 to 63)
+    output wire [3:0] tens,     // Goes to left hex display (0 to 6)
+    output wire [3:0] ones      // Goes to right hex display (0 to 9)
+);
+
+    assign tens = bin_in / 6'd10;
+    assign ones = bin_in % 6'd10;
+
+endmodule

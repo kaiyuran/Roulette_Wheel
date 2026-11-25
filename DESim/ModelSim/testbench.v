@@ -16,7 +16,7 @@ module tb_vga_demo();
 
     // design under test
     vga_demo DUT (
-        .CLOCK_50(CLOCK_50), .KEY(KEY),
+        .CLOCK_50(CLOCK_50), .SW(SW), .KEY(KEY),
         .HEX5(HEX5), .HEX4(HEX4), .HEX3(HEX3), .HEX2(HEX2), .HEX1(HEX1), .HEX0(HEX0),
         .VGA_X(VGA_X), .VGA_Y(VGA_Y), .VGA_COLOR(VGA_COLOR), .plot(plot)
     );
@@ -24,6 +24,7 @@ module tb_vga_demo();
         defparam DUT.ROWS = 6;
         defparam DUT.SPIN_TICK = 10;   
         defparam DUT.SLOW_FACTOR = 1;
+        defparam DUT.
 
     // 50 MHz clock
     always #10 CLOCK_50 = ~CLOCK_50;

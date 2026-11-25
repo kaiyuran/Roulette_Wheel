@@ -59,3 +59,15 @@ module address_translator(x, y, mem_address);
     assign mem_address = {1'b0, y, {nY{1'b0}}} + {1'b0, y, {nY-2{1'b0}}} + {1'b0, x};
     
 endmodule
+
+module bin6_to_bcd (
+    input  wire [5:0] bin_in,   // 6-bit input (0 to 63)
+    output wire [3:0] tens,     // Goes to left hex display (0 to 6)
+    output wire [3:0] ones      // Goes to right hex display (0 to 9)
+);
+
+    assign tens = bin_in / 6'd10;
+    assign ones = bin_in % 6'd10;
+
+endmodule
+

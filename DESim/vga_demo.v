@@ -6,7 +6,7 @@
 
 `include "resolution.v"
 
-module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot);
+module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot, stop_number);
     // ------------------------------------------------------
     // I/O DECLARATIONS
     // ------------------------------------------------------
@@ -20,7 +20,9 @@ module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y
     parameter Mn =   `ifdef VGA_640_480 19  `elsif VGA_320_240 17  `else 15  `endif ;
 
     input wire CLOCK_50;            // DE-series board 50 MHz Clock
+    input wire [9:0] SW;
     input wire [3:0] KEY;           // push buttons
+    input wire [5:0] stop_number;
     output wire [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;   // 7-segment displays
     output wire [nX-1:0] VGA_X;     // VGA column
     output wire [nY-1:0] VGA_Y;     // VGA row
@@ -34,6 +36,8 @@ module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y
     reg [nY-1:0] y_add;     // used when displaying MIF from memory
     wire [Mn-1:0] address;  // used when displaying MIF from memory
     wire [8:0] MIF_color;  // used when displaying MIF from memory
+    wire [3:0] num_tens;
+    wire [3:0] num_ones;
 
     // ------------------------------------------------------
 
@@ -42,10 +46,12 @@ module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y
     
     hex7seg H0 ({2'b0, draw_state}, HEX0);
     hex7seg H1 ({2'b0, ani_state}, HEX1);
+    hex7seg H3 (num_ones, HEX3);
+    hex7seg H4 (num_tens, HEX4);
+
+    bin6_to_bcd B1 (stop_number, num_tens, num_ones);
     assign HEX2 = 7'b1111111;
-    assign HEX3 = 7'b1111111;
-    assign HEX4 = 7'b1111111;
-    assign HEX5 = 7'b1111111;
+    assign stop_number = SW[5:0];
 
     // Ball animation variable declarations
     reg [7:0] angle = 8'b0;
@@ -445,17 +451,327 @@ module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y
             8'd255: sin_lut = -10'sd6;
         endcase
     endfunction
+    
+    function [6:0] angle_to_num;
+        input [7:0] i;
+        case (i)
+            9'd0: angle_to_num = 6'd34;
+            9'd1: angle_to_num = 6'd34;
+            9'd2: angle_to_num = 6'd34;
+            9'd3: angle_to_num = 6'd34;
+            9'd4: angle_to_num = 6'd6;
+            9'd5: angle_to_num = 6'd6;
+            9'd6: angle_to_num = 6'd6;
+            9'd7: angle_to_num = 6'd6;
+            9'd8: angle_to_num = 6'd6;
+            9'd9: angle_to_num = 6'd6;
+            9'd10: angle_to_num = 6'd6;
+            9'd11: angle_to_num = 6'd27;
+            9'd12: angle_to_num = 6'd27;
+            9'd13: angle_to_num = 6'd27;
+            9'd14: angle_to_num = 6'd27;
+            9'd15: angle_to_num = 6'd27;
+            9'd16: angle_to_num = 6'd27;
+            9'd17: angle_to_num = 6'd27;
+            9'd18: angle_to_num = 6'd13;
+            9'd19: angle_to_num = 6'd13;
+            9'd20: angle_to_num = 6'd13;
+            9'd21: angle_to_num = 6'd13;
+            9'd22: angle_to_num = 6'd13;
+            9'd23: angle_to_num = 6'd13;
+            9'd24: angle_to_num = 6'd13;
+            9'd25: angle_to_num = 6'd36;
+            9'd26: angle_to_num = 6'd36;
+            9'd27: angle_to_num = 6'd36;
+            9'd28: angle_to_num = 6'd36;
+            9'd29: angle_to_num = 6'd36;
+            9'd30: angle_to_num = 6'd36;
+            9'd31: angle_to_num = 6'd36;
+            9'd32: angle_to_num = 6'd11;
+            9'd33: angle_to_num = 6'd11;
+            9'd34: angle_to_num = 6'd11;
+            9'd35: angle_to_num = 6'd11;
+            9'd36: angle_to_num = 6'd11;
+            9'd37: angle_to_num = 6'd11;
+            9'd38: angle_to_num = 6'd11;
+            9'd39: angle_to_num = 6'd30;
+            9'd40: angle_to_num = 6'd30;
+            9'd41: angle_to_num = 6'd30;
+            9'd42: angle_to_num = 6'd30;
+            9'd43: angle_to_num = 6'd30;
+            9'd44: angle_to_num = 6'd30;
+            9'd45: angle_to_num = 6'd8;
+            9'd46: angle_to_num = 6'd8;
+            9'd47: angle_to_num = 6'd8;
+            9'd48: angle_to_num = 6'd8;
+            9'd49: angle_to_num = 6'd8;
+            9'd50: angle_to_num = 6'd8;
+            9'd51: angle_to_num = 6'd8;
+            9'd52: angle_to_num = 6'd23;
+            9'd53: angle_to_num = 6'd23;
+            9'd54: angle_to_num = 6'd23;
+            9'd55: angle_to_num = 6'd23;
+            9'd56: angle_to_num = 6'd23;
+            9'd57: angle_to_num = 6'd23;
+            9'd58: angle_to_num = 6'd23;
+            9'd59: angle_to_num = 6'd10;
+            9'd60: angle_to_num = 6'd10;
+            9'd61: angle_to_num = 6'd10;
+            9'd62: angle_to_num = 6'd10;
+            9'd63: angle_to_num = 6'd10;
+            9'd64: angle_to_num = 6'd10;
+            9'd65: angle_to_num = 6'd10;
+            9'd66: angle_to_num = 6'd5;
+            9'd67: angle_to_num = 6'd5;
+            9'd68: angle_to_num = 6'd5;
+            9'd69: angle_to_num = 6'd5;
+            9'd70: angle_to_num = 6'd5;
+            9'd71: angle_to_num = 6'd5;
+            9'd72: angle_to_num = 6'd5;
+            9'd73: angle_to_num = 6'd24;
+            9'd74: angle_to_num = 6'd24;
+            9'd75: angle_to_num = 6'd24;
+            9'd76: angle_to_num = 6'd24;
+            9'd77: angle_to_num = 6'd24;
+            9'd78: angle_to_num = 6'd24;
+            9'd79: angle_to_num = 6'd24;
+            9'd80: angle_to_num = 6'd16;
+            9'd81: angle_to_num = 6'd16;
+            9'd82: angle_to_num = 6'd16;
+            9'd83: angle_to_num = 6'd16;
+            9'd84: angle_to_num = 6'd16;
+            9'd85: angle_to_num = 6'd16;
+            9'd86: angle_to_num = 6'd16;
+            9'd87: angle_to_num = 6'd33;
+            9'd88: angle_to_num = 6'd33;
+            9'd89: angle_to_num = 6'd33;
+            9'd90: angle_to_num = 6'd33;
+            9'd91: angle_to_num = 6'd33;
+            9'd92: angle_to_num = 6'd33;
+            9'd93: angle_to_num = 6'd33;
+            9'd94: angle_to_num = 6'd1;
+            9'd95: angle_to_num = 6'd1;
+            9'd96: angle_to_num = 6'd1;
+            9'd97: angle_to_num = 6'd1;
+            9'd98: angle_to_num = 6'd1;
+            9'd99: angle_to_num = 6'd1;
+            9'd100: angle_to_num = 6'd1;
+            9'd101: angle_to_num = 6'd20;
+            9'd102: angle_to_num = 6'd20;
+            9'd103: angle_to_num = 6'd20;
+            9'd104: angle_to_num = 6'd20;
+            9'd105: angle_to_num = 6'd20;
+            9'd106: angle_to_num = 6'd20;
+            9'd107: angle_to_num = 6'd20;
+            9'd108: angle_to_num = 6'd14;
+            9'd109: angle_to_num = 6'd14;
+            9'd110: angle_to_num = 6'd14;
+            9'd111: angle_to_num = 6'd14;
+            9'd112: angle_to_num = 6'd14;
+            9'd113: angle_to_num = 6'd14;
+            9'd114: angle_to_num = 6'd14;
+            9'd115: angle_to_num = 6'd31;
+            9'd116: angle_to_num = 6'd31;
+            9'd117: angle_to_num = 6'd31;
+            9'd118: angle_to_num = 6'd31;
+            9'd119: angle_to_num = 6'd31;
+            9'd120: angle_to_num = 6'd31;
+            9'd121: angle_to_num = 6'd31;
+            9'd122: angle_to_num = 6'd9;
+            9'd123: angle_to_num = 6'd9;
+            9'd124: angle_to_num = 6'd9;
+            9'd125: angle_to_num = 6'd9;
+            9'd126: angle_to_num = 6'd9;
+            9'd127: angle_to_num = 6'd9;
+            9'd128: angle_to_num = 6'd9;
+            9'd129: angle_to_num = 6'd22;
+            9'd130: angle_to_num = 6'd22;
+            9'd131: angle_to_num = 6'd22;
+            9'd132: angle_to_num = 6'd22;
+            9'd133: angle_to_num = 6'd22;
+            9'd134: angle_to_num = 6'd22;
+            9'd135: angle_to_num = 6'd18;
+            9'd136: angle_to_num = 6'd18;
+            9'd137: angle_to_num = 6'd18;
+            9'd138: angle_to_num = 6'd18;
+            9'd139: angle_to_num = 6'd18;
+            9'd140: angle_to_num = 6'd18;
+            9'd141: angle_to_num = 6'd18;
+            9'd142: angle_to_num = 6'd29;
+            9'd143: angle_to_num = 6'd29;
+            9'd144: angle_to_num = 6'd29;
+            9'd145: angle_to_num = 6'd29;
+            9'd146: angle_to_num = 6'd29;
+            9'd147: angle_to_num = 6'd29;
+            9'd148: angle_to_num = 6'd29;
+            9'd149: angle_to_num = 6'd7;
+            9'd150: angle_to_num = 6'd7;
+            9'd151: angle_to_num = 6'd7;
+            9'd152: angle_to_num = 6'd7;
+            9'd153: angle_to_num = 6'd7;
+            9'd154: angle_to_num = 6'd7;
+            9'd155: angle_to_num = 6'd7;
+            9'd156: angle_to_num = 6'd28;
+            9'd157: angle_to_num = 6'd28;
+            9'd158: angle_to_num = 6'd28;
+            9'd159: angle_to_num = 6'd28;
+            9'd160: angle_to_num = 6'd28;
+            9'd161: angle_to_num = 6'd28;
+            9'd162: angle_to_num = 6'd28;
+            9'd163: angle_to_num = 6'd12;
+            9'd164: angle_to_num = 6'd12;
+            9'd165: angle_to_num = 6'd12;
+            9'd166: angle_to_num = 6'd12;
+            9'd167: angle_to_num = 6'd12;
+            9'd168: angle_to_num = 6'd12;
+            9'd169: angle_to_num = 6'd12;
+            9'd170: angle_to_num = 6'd35;
+            9'd171: angle_to_num = 6'd35;
+            9'd172: angle_to_num = 6'd35;
+            9'd173: angle_to_num = 6'd35;
+            9'd174: angle_to_num = 6'd35;
+            9'd175: angle_to_num = 6'd35;
+            9'd176: angle_to_num = 6'd35;
+            9'd177: angle_to_num = 6'd3;
+            9'd178: angle_to_num = 6'd3;
+            9'd179: angle_to_num = 6'd3;
+            9'd180: angle_to_num = 6'd3;
+            9'd181: angle_to_num = 6'd3;
+            9'd182: angle_to_num = 6'd3;
+            9'd183: angle_to_num = 6'd3;
+            9'd184: angle_to_num = 6'd26;
+            9'd185: angle_to_num = 6'd26;
+            9'd186: angle_to_num = 6'd26;
+            9'd187: angle_to_num = 6'd26;
+            9'd188: angle_to_num = 6'd26;
+            9'd189: angle_to_num = 6'd26;
+            9'd190: angle_to_num = 6'd26;
+            9'd191: angle_to_num = 6'd0;
+            9'd192: angle_to_num = 6'd0;
+            9'd193: angle_to_num = 6'd0;
+            9'd194: angle_to_num = 6'd0;
+            9'd195: angle_to_num = 6'd0;
+            9'd196: angle_to_num = 6'd0;
+            9'd197: angle_to_num = 6'd0;
+            9'd198: angle_to_num = 6'd32;
+            9'd199: angle_to_num = 6'd32;
+            9'd200: angle_to_num = 6'd32;
+            9'd201: angle_to_num = 6'd32;
+            9'd202: angle_to_num = 6'd32;
+            9'd203: angle_to_num = 6'd32;
+            9'd204: angle_to_num = 6'd32;
+            9'd205: angle_to_num = 6'd15;
+            9'd206: angle_to_num = 6'd15;
+            9'd207: angle_to_num = 6'd15;
+            9'd208: angle_to_num = 6'd15;
+            9'd209: angle_to_num = 6'd15;
+            9'd210: angle_to_num = 6'd15;
+            9'd211: angle_to_num = 6'd15;
+            9'd212: angle_to_num = 6'd19;
+            9'd213: angle_to_num = 6'd19;
+            9'd214: angle_to_num = 6'd19;
+            9'd215: angle_to_num = 6'd19;
+            9'd216: angle_to_num = 6'd19;
+            9'd217: angle_to_num = 6'd19;
+            9'd218: angle_to_num = 6'd4;
+            9'd219: angle_to_num = 6'd4;
+            9'd220: angle_to_num = 6'd4;
+            9'd221: angle_to_num = 6'd4;
+            9'd222: angle_to_num = 6'd4;
+            9'd223: angle_to_num = 6'd4;
+            9'd224: angle_to_num = 6'd4;
+            9'd225: angle_to_num = 6'd21;
+            9'd226: angle_to_num = 6'd21;
+            9'd227: angle_to_num = 6'd21;
+            9'd228: angle_to_num = 6'd21;
+            9'd229: angle_to_num = 6'd21;
+            9'd230: angle_to_num = 6'd21;
+            9'd231: angle_to_num = 6'd21;
+            9'd232: angle_to_num = 6'd2;
+            9'd233: angle_to_num = 6'd2;
+            9'd234: angle_to_num = 6'd2;
+            9'd235: angle_to_num = 6'd2;
+            9'd236: angle_to_num = 6'd2;
+            9'd237: angle_to_num = 6'd2;
+            9'd238: angle_to_num = 6'd2;
+            9'd239: angle_to_num = 6'd25;
+            9'd240: angle_to_num = 6'd25;
+            9'd241: angle_to_num = 6'd25;
+            9'd242: angle_to_num = 6'd25;
+            9'd243: angle_to_num = 6'd25;
+            9'd244: angle_to_num = 6'd25;
+            9'd245: angle_to_num = 6'd25;
+            9'd246: angle_to_num = 6'd17;
+            9'd247: angle_to_num = 6'd17;
+            9'd248: angle_to_num = 6'd17;
+            9'd249: angle_to_num = 6'd17;
+            9'd250: angle_to_num = 6'd17;
+            9'd251: angle_to_num = 6'd17;
+            9'd252: angle_to_num = 6'd17;
+            9'd253: angle_to_num = 6'd34;
+            9'd254: angle_to_num = 6'd34;
+            9'd255: angle_to_num = 6'd34;
+        endcase
+    endfunction
 
-    reg [25:0] spin_count = 0;
+    function [8:0] num_to_angle;
+        input [7:0] i;
+        case (i)
+            6'd34: num_to_angle = 9'd0;
+            6'd6: num_to_angle = 9'd7;
+            6'd27: num_to_angle = 9'd14;
+            6'd13: num_to_angle = 9'd21;
+            6'd36: num_to_angle = 9'd28;
+            6'd11: num_to_angle = 9'd35;
+            6'd30: num_to_angle = 9'd42;
+            6'd8: num_to_angle = 9'd48;
+            6'd23: num_to_angle = 9'd55;
+            6'd10: num_to_angle = 9'd62;
+            6'd5: num_to_angle = 9'd69;
+            6'd24: num_to_angle = 9'd76;
+            6'd16: num_to_angle = 9'd83;
+            6'd33: num_to_angle = 9'd90;
+            6'd1: num_to_angle = 9'd97;
+            6'd20: num_to_angle = 9'd104;
+            6'd14: num_to_angle = 9'd111;
+            6'd31: num_to_angle = 9'd118;
+            6'd9: num_to_angle = 9'd125;
+            6'd22: num_to_angle = 9'd131;
+            6'd18: num_to_angle = 9'd138;
+            6'd29: num_to_angle = 9'd145;
+            6'd7: num_to_angle = 9'd152;
+            6'd28: num_to_angle = 9'd159;
+            6'd12: num_to_angle = 9'd166;
+            6'd35: num_to_angle = 9'd173;
+            6'd3: num_to_angle = 9'd180;
+            6'd26: num_to_angle = 9'd187;
+            6'd0: num_to_angle = 9'd194;
+            6'd32: num_to_angle = 9'd201;
+            6'd15: num_to_angle = 9'd208;
+            6'd19: num_to_angle = 9'd214;
+            6'd4: num_to_angle = 9'd221;
+            6'd21: num_to_angle = 9'd228;
+            6'd2: num_to_angle = 9'd235;
+            6'd25: num_to_angle = 9'd242;
+            6'd17: num_to_angle = 9'd249;
+        endcase
+    endfunction
+
+    reg [28:0] spin_counter = 0;
+    reg [3:0] revolution_counter = 0;
+    reg [8:0] stop_angle;
     parameter SPIN_TICK = 28'd24999999;
     parameter SLOW_FACTOR = 19'd500000;
+    parameter STOP_FACTOR = 8'd16;
     reg [28:0] speed_adj = 0;
+    
+    hex7seg H5 (revolution_counter, HEX5);
 
     always @(posedge CLOCK_50) begin
         if (Resetn == 0) begin
-            angle <= 8'b0;
+            angle <= 8'd191;
             ani_state <= IDLE;
-            spin_count <= 0;
+            spin_counter <= 0;
             speed_adj <= 0;
         end
         else begin
@@ -463,27 +779,33 @@ module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y
                 IDLE: begin 
                     if (KEY[1] == 0) begin
                         ani_state <= DRAW;
-                        spin_count <= 0;
+                        spin_counter <= 0;
+                        revolution_counter <= 0;
                         speed_adj <= 0;
                     end
                 end
                 DRAW: begin
-                    if (speed_adj >= 9 * SPIN_TICK) // 67
+                    stop_angle <= num_to_angle(stop_number);
+
+                    if (speed_adj >= STOP_FACTOR * SPIN_TICK || (revolution_counter == 2 && angle == stop_angle)) // 67
                         ani_state <= IDLE;
-                    else if (spin_count == SPIN_TICK + speed_adj && draw_state == ERASE
+                    else if (spin_counter == SPIN_TICK + speed_adj && draw_state == ERASE
                        && bx == 2*R_ball && by == 2*R_ball) begin
-                        spin_count <= 0;
+                        spin_counter <= 0;
                         speed_adj <= speed_adj + SLOW_FACTOR;
-                        if (angle == 8'd255) begin
+                        if (angle == 8'd255) 
                             angle <= 8'b0;
+                        else if (angle == 8'd190) begin
+                            revolution_counter <= revolution_counter + 1;
+                            angle <= angle + 1;
                         end
                         else begin
                             angle <= angle + 1;
                         end
                     end
-                    // else if (spin_count != SPIN_TICK)
-                    else if (spin_count != SPIN_TICK + speed_adj)
-                        spin_count <= spin_count + 1;
+                    // else if (spin_counter != SPIN_TICK)
+                    else if (spin_counter != SPIN_TICK + speed_adj)
+                        spin_counter <= spin_counter + 1;
                     
                     if (KEY[2] == 0)
                         ani_state <= IDLE;
