@@ -1,5 +1,5 @@
 module object_mem (address, clock, q);
-    parameter n = 9;    // memory width
+    parameter n = 9;   // memory width
     parameter Mn = 17;   // address bits
     parameter INIT_FILE = "roulette_320_9.mif";
 
