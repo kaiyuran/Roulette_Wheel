@@ -9,7 +9,7 @@ z2
 cModel Technology
 Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/sim
 vaddress_translator
-Z1 !s110 1795628567
+Z1 !s110 1795632626
 !i10b 1
 !s100 :00b;GAgFPoMZBeaEzFeD1
 IJGcM[z8MnH7k[zdnKVa0V0
@@ -23,7 +23,7 @@ Z6 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z7 !s108 1795628567.000000
+Z7 !s108 1795632626.000000
 Z8 !s107 ..\resolution.v|../vga_demo.v|../top.v|../resolution.v|../object_mem.v|../helpers.v|
 Z9 !s90 ../helpers.v|../object_mem.v|../resolution.v|../top.v|../vga_demo.v|
 !i113 1
@@ -103,7 +103,7 @@ R6
 r1
 !s85 0
 31
-R7
+!s108 1795632625.000000
 !s107 ../tb/tb.v|
 !s90 ../tb/tb.v|
 !i113 1
@@ -111,11 +111,11 @@ R10
 vtop
 R1
 !i10b 1
-!s100 9nDMji1C[2=X_a65W;N?b1
-IT@bPbaR=bEEnMVn^bzIkb1
+!s100 JL^0al8<SYS8X=PHKh>IO2
+I2:MjALcfV:o5F:Jz3eg8D0
 R2
 R0
-w1795624885
+w1795632623
 8../top.v
 F../top.v
 L0 3
@@ -131,11 +131,11 @@ R10
 vvga_demo
 R1
 !i10b 1
-!s100 9<ZefKGRT_E6NWHYJ16NF2
-IS;[g>I86AD[kUFoTa^C=O1
+!s100 56PB]<lYJ9^@978]EhH`33
+I98<KiEzHEBa3`?8H?F:RM0
 R2
 R0
-w1795628564
+w1795631998
 8../vga_demo.v
 F../vga_demo.v
 L0 9

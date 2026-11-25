@@ -790,7 +790,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
                 DRAW: begin
                     stop_angle <= num_to_angle(stop_number);
 
-                    if (speed_adj >= STOP_FACTOR * SPIN_TICK || (revolution_counter == 2 && angle == stop_angle)) // 67
+                    if (speed_adj >= STOP_FACTOR * SPIN_TICK) // 67
                         ani_state <= IDLE;
                     else if (spin_counter == SPIN_TICK + speed_adj && draw_state == ERASE
                        && bx == 2*R_ball && by == 2*R_ball) begin

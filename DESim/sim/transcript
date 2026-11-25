@@ -1,5 +1,5 @@
 # vsim -pli "C:\DESim\modelsim.vpi" -Lf 220model -Lf altera_mf_ver -Lf verilog -t 1ns -c -do "run -all" tb 
-# Start time: 12:42:48 on Nov 25,2026
+# Start time: 13:50:26 on Nov 25,2026
 # Loading work.tb
 # Loading work.top
 # Loading work.vga_demo

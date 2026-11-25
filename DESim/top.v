@@ -20,9 +20,9 @@ module top (CLOCK_50, SW, KEY, VGA_X, HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, VGA_Y,
 
     parameter n = `ifdef VGA_640_480 10 `elsif VGA_320_240 9 `else 8 `endif ; // VGA x bitwidth
     vga_demo U1 (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X[n-1:0], VGA_Y[n-2:0], VGA_COLOR, plot);
-        defparam U1.SPIN_TICK = 10'd40;
-        defparam U1.SLOW_FACTOR = 8'd1;
-        defparam U1.STOP_FACTOR = 8'd40;
+        defparam U1.SPIN_TICK = 10'd10;
+        defparam U1.SLOW_FACTOR = 8'd5;
+        defparam U1.STOP_FACTOR = 8'd200;
 
 endmodule
 
