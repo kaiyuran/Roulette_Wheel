@@ -6,7 +6,7 @@
 
 `include "resolution.v"
 
-module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot, stop_number);
+module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot, stop_number, land_number);
     // ------------------------------------------------------
     // I/O DECLARATIONS
     // ------------------------------------------------------
@@ -28,6 +28,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
     output wire [nY-1:0] VGA_Y;     // VGA row
     output wire [23:0] VGA_COLOR;   // VGA pixel colour (24-bit color)
     output wire plot;               // Pixel is drawn plot = 1
+    output wire [5:0] land_number;
 
     wire Resetn;                    // active-low reset
     assign Resetn = KEY[0];
@@ -51,6 +52,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
 
     assign HEX2 = 7'b1111111;
     assign stop_number = SW[5:0];
+    assign land_number = angle_to_num(angle);
     bin6_to_bcd B1 (stop_number, num_tens, num_ones);
 
 
@@ -131,7 +133,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
 
                 DONE:
                     if (ani_state == DRAW)
-                        draw_state <= BALL;
+                        draw_state <= ERASE;
 
                 default: draw_state <= DONE;
             endcase
@@ -453,7 +455,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
         endcase
     endfunction
     
-    function [6:0] angle_to_num;
+    function [5:0] angle_to_num;
         input [7:0] i;
         case (i)
             9'd0: angle_to_num = 6'd34;
@@ -763,9 +765,11 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
     reg [3:0] revolution_counter = 0;
     reg [8:0] stop_angle;
     parameter SPIN_TICK = 28'd24999999;
-    parameter SLOW_FACTOR = 19'd500000;
-    parameter STOP_FACTOR = 8'd16;
-    reg [28:0] speed_adj = 0;
+    parameter INITIAL_ACCELERATION = 19'd500000;
+    parameter JERK_FACTOR = 1'd2;
+    parameter STOP_FACTOR = 20'd1000;
+    reg [100:0] speed_adj;
+    reg [99:0] acceleration;
     
     hex7seg H5 (revolution_counter, HEX5);
 
@@ -776,6 +780,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
             spin_counter <= 0;
             revolution_counter <= 0;
             speed_adj <= 0;
+            acceleration <= INITIAL_ACCELERATION;
         end
         else begin
             case(ani_state)
@@ -785,17 +790,29 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
                         spin_counter <= 0;
                         revolution_counter <= 0;
                         speed_adj <= 0;
+                        acceleration <= INITIAL_ACCELERATION;
                     end
                 end
                 DRAW: begin
                     stop_angle <= num_to_angle(stop_number);
 
-                    if (speed_adj >= STOP_FACTOR * SPIN_TICK) // 67
+                    // if (revolution_counter == 2 && angle == stop_angle) // 67
+                    if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
+                        draw_state <= ERASE;
                         ani_state <= IDLE;
+                    end
                     else if (spin_counter == SPIN_TICK + speed_adj && draw_state == ERASE
                        && bx == 2*R_ball && by == 2*R_ball) begin
                         spin_counter <= 0;
-                        speed_adj <= speed_adj + SLOW_FACTOR;
+                        
+                        // ----- Acceleration logic ------
+                        speed_adj <= speed_adj + acceleration;
+                        
+                        if (revolution_counter > 2) begin
+                            if (speed_adj % (STOP_FACTOR * SPIN_TICK / 200) == 0)
+                                acceleration <= acceleration * JERK_FACTOR;
+                        end
+                        // -------------------------------
                         if (angle == 8'd255) 
                             angle <= 8'b0;
                         else if (angle == 8'd190) begin
@@ -810,8 +827,16 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
                     else if (spin_counter != SPIN_TICK + speed_adj)
                         spin_counter <= spin_counter + 1;
                     
-                    if (KEY[2] == 0)
+                    if (KEY[2] == 0 && draw_state == ERASE && 
+                    bx == 2*R_ball && by == 2*R_ball) begin
+                        angle <= 8'd191;
                         ani_state <= IDLE;
+                        spin_counter <= 0;
+                        revolution_counter <= 0;
+                        speed_adj <= 0;
+                        acceleration <= INITIAL_ACCELERATION;
+                    end
+
                 end
 
                 default: ani_state <= IDLE;
@@ -819,5 +844,4 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
         end
     end
     // ----------------------------------------------
-
 endmodule
