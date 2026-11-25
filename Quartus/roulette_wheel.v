@@ -19,6 +19,7 @@ VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
     display DIS (
         .CLOCK_50(CLOCK_50),
         .KEY(KEY),
+        .HEX0(HEX0),
         .LEDR(LEDR),
         .VGA_R(VGA_R),
         .VGA_G(VGA_G),

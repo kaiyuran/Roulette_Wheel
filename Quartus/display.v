@@ -1,4 +1,4 @@
-module display(CLOCK_50, KEY, LEDR, VGA_R, VGA_G, VGA_B,
+module display(CLOCK_50, KEY, HEX0, LEDR, VGA_R, VGA_G, VGA_B,
                 VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
     parameter RESOLUTION = "320x240"; // "640x480" "320x240" "160x120"
     parameter COLOR_DEPTH = 9; // 9 6 3
@@ -12,6 +12,7 @@ module display(CLOCK_50, KEY, LEDR, VGA_R, VGA_G, VGA_B,
 	input wire CLOCK_50;	
 	input wire [3:0] KEY;
 	output wire [9:0] LEDR;
+    output [6:0] HEX0;
     output [7:0] VGA_R;
     output [7:0] VGA_G;
     output [7:0] VGA_B;
@@ -20,6 +21,8 @@ module display(CLOCK_50, KEY, LEDR, VGA_R, VGA_G, VGA_B,
     output VGA_BLANK_N;
     output VGA_SYNC_N;
     output VGA_CLK;    
+
+    assign HEX0 = {3'b000, COLOR_DEPTH};
 
 	// The four signals below are used in demos that actively draw pixels on top of the 
     // background MIF. In this example, only the background is drawn, so these signals are 
@@ -71,8 +74,6 @@ module ball_draw (CLOCK_50, Resetn, VGA_X, VGA_Y, VGA_COLOR, plot);
     parameter ROWS = 240;
     // Number of address bits on the video memory
     parameter Mn = 17;
-
-    parameter STEP = 24'h000011 ;
 
     input wire CLOCK_50;            // DE-series board 50 MHz Clock
     input Resetn;
@@ -168,4 +169,80 @@ module ball_draw (CLOCK_50, Resetn, VGA_X, VGA_Y, VGA_COLOR, plot);
     assign VGA_Y = (state == BG) ? y_add : ball_y;
     assign VGA_COLOR = (state == BG) ? MIF_color : BALL_COLOR;
     assign plot = (state == BG) | ((state == BALL) & inside);
+
+    // // Call animate_ball to get position of ball
+    // animate_ball(
+    //     .CLOCK_50(CLOCK_50),
+    //     .Resetn(Resetn),
+    //     .VGA_X(VGA_X),
+    //     .VGA_Y(VGA_Y),
+    //     .VGA_COLOR(VGA_COLOR),
+    //     .plot(plot)
+    // );
 endmodule
+
+// module animate_ball(CLOCK_50, Resetn, VGA_X, VGA_Y, VGA_COLOR, plot);
+//     input CLOCK_50, Resetn;
+//     output wire [nX-1:0] VGA_X;     // VGA column
+//     output wire [nY-1:0] VGA_Y;     // VGA row
+//     output wire [8:0] VGA_COLOR;   // VGA pixel colour (24-bit color)
+//     output wire plot;               // Pixel is drawn plot = 1
+    
+//     parameter nX = 9;
+//     parameter nY = nX - 1;
+
+
+//     // Number of columns and rows in the video memory
+//     parameter COLS = 320;
+//     parameter ROWS = 240;
+//     // Number of address bits on the video memory
+//     parameter Mn = 17;
+
+//     reg [nX-1:0] x_add;     // used when displaying MIF from memory
+//     reg [nY-1:0] y_add;     // used when displaying MIF from memory
+//     wire [Mn-1:0] address;  // used when displaying MIF from memory
+//     wire [8:0] MIF_color;  // used when displaying MIF from memory
+
+//     // ----------------------------------------------
+//     // BALL ANIMATION LOGIC
+//     // ----------------------------------------------
+//     reg [1:0] state;
+//     localparam signed [3:0] R = 3; // radius -> box is (2R+1) x (2R+1) = 7x7
+//     localparam [8:0] BALL_COLOR = 9'b111_111_111; // white
+
+//     localparam IDLE = 2'd0, MOVE = 2'd1, SAVE = 2'd2, DRAW = 2'd3;
+
+//     always @(posedge CLOCK_50) begin
+//         if (Resetn == 0) begin
+//             state <= IDLE;
+//         end
+//         else
+//             case (state)
+//                 IDLE:
+                    
+//                 MOVE:
+//                 SAVE:
+//                 DRAW:
+//             endcase
+//     end
+//     // ----------------------------------------------
+
+
+//     // ----------------------------------------------
+//     // HELPERS
+//     // ----------------------------------------------
+
+//     // translate (x,y) to a memory address
+//     vga_address_translator U1 (.x(x_add), .y(y_add), .mem_address(address));
+//         defparam U1.nX = nX;
+//         defparam U1.nY = nY;
+//         defparam U1.Mn = Mn;
+
+//     // instantiate the video memory
+//     object_mem U2 (address, CLOCK_50, MIF_color);
+//         defparam U2.n = 9;
+//         defparam U2.Mn = Mn;
+//         defparam U2.INIT_FILE = "./MIF/roulette_320_9.mif";
+//     // ----------------------------------------------
+
+// endmodule

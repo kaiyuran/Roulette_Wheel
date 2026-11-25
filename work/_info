@@ -1,0 +1,73 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel
+vaddress_translator
+Z1 !s110 1795104134
+!i10b 1
+!s100 d79j5==QNVD;Fcb4WBh=^0
+IUn5o`Y<c5W^nK86klXI8c0
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1795103966
+Z4 8c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/helpers.v
+Z5 Fc:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/helpers.v
+L0 42
+Z6 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z7 !s108 1795104134.000000
+Z8 !s107 c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/resolution.v|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/object_mem.v|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/helpers.v|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/vga_demo.v|
+Z9 !s90 +incdir+c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/vga_demo.v|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/helpers.v|c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/object_mem.v|
+!i113 1
+Z10 !s92 +incdir+c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim
+Z11 tCvgOpt 0
+vhex7seg
+R1
+!i10b 1
+!s100 f]0ONlZ_X<O9Ugd6<TP1C1
+IN]S_a@kW@2g=05bTWdFSd2
+R2
+R0
+R3
+R4
+R5
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vvga_demo
+R1
+!i10b 1
+!s100 ;<c?gXVNhF@QVKQf9cG2W0
+IW78THgI^h[K>h7MC3IA@C1
+R2
+R0
+w1795104125
+8c:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/vga_demo.v
+Fc:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/vga_demo.v
+L0 13
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11

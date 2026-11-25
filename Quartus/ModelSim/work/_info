@@ -9,21 +9,21 @@ z2
 cModel Technology
 Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel/Quartus/ModelSim
 vball_draw
-Z1 !s110 1795053121
+Z1 !s110 1795103789
 !i10b 1
-!s100 UPfh::5BW9?GOahYR]h_P2
-I9POfz[MSLB9]icn5a]VNA0
+!s100 8ob`0d<Fh903SP9kW4gf40
+IZg:kM<J7G>2ZbaU=5nS@72
 Z2 VDg1SIo80bB@j0V0VzS_@n1
 R0
-Z3 w1795052047
+Z3 w1795103783
 Z4 8../display.v
 Z5 F../display.v
-L0 64
+L0 67
 Z6 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z7 !s108 1795053121.000000
+Z7 !s108 1795103789.000000
 Z8 !s107 testbench.v|../vga_address_translator.v|../object_mem.v|../display.v|
 Z9 !s90 -reportprogress|300|../display.v|../object_mem.v|../vga_address_translator.v|testbench.v|
 !i113 1
@@ -31,8 +31,8 @@ Z10 tCvgOpt 0
 vdisplay
 R1
 !i10b 1
-!s100 fY8Ve5Y]FMJd3^GY1]MX`2
-IYYfEne]R<GOfCEV3eh]8H0
+!s100 =[aoJn`QDKmEPVV]64FYL0
+I?P;QNbLZO8kZLW70`R0[?1
 R2
 R0
 R3
@@ -75,7 +75,7 @@ R1
 IJ^AJ4Qa1DCETHb3MEO_l^2
 R2
 R0
-w1795053057
+w1795102074
 8testbench.v
 Ftestbench.v
 L0 3

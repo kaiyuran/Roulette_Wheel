@@ -9,36 +9,36 @@ z2
 cModel Technology
 Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/sim
 vaddress_translator
-Z1 !s110 1795050596
+Z1 !s110 1795584268
 !i10b 1
-!s100 DABZ2PhTM1bAl1>?IWY5n0
-Ibcgm>KHAbe^X@:Wc7A=TO0
+!s100 :00b;GAgFPoMZBeaEzFeD1
+IJGcM[z8MnH7k[zdnKVa0V0
 Z2 VDg1SIo80bB@j0V0VzS_@n1
 R0
-Z3 w1795050595
-Z4 8../vga_demo.v
-Z5 F../vga_demo.v
-L0 198
+Z3 w1795103966
+Z4 8../helpers.v
+Z5 F../helpers.v
+L0 42
 Z6 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z7 !s108 1795050596.000000
-Z8 !s107 ..\resolution.v|../vga_demo.v|../top.v|../resolution.v|../object_mem.v|
-Z9 !s90 ../object_mem.v|../resolution.v|../top.v|../vga_demo.v|
+Z7 !s108 1795584268.000000
+Z8 !s107 ..\resolution.v|../vga_demo.v|../top.v|../text_draw.v|../resolution.v|../object_mem.v|../helpers.v|
+Z9 !s90 ../helpers.v|../object_mem.v|../resolution.v|../text_draw.v|../top.v|../vga_demo.v|
 !i113 1
 Z10 tCvgOpt 0
 vhex7seg
 R1
 !i10b 1
-!s100 g8C2ODBkMdTTAE7MCBb0i3
-IJjhCbJ6DdLHCcH`@U56_S0
+!s100 RAeno4C_]Rz<e^XGe;U^T2
+IN^K`XjIP^Fl_PdH6mXjQj3
 R2
 R0
 R3
 R4
 R5
-L0 157
+L0 1
 R6
 r1
 !s85 0
@@ -75,7 +75,7 @@ R1
 IMoV_T]Jc3E2U[07RZSEn=0
 R2
 R0
-Z11 w1750861398
+w1795583337
 8../tb/tb.v
 F../tb/tb.v
 L0 6
@@ -88,14 +88,34 @@ R7
 !s90 ../tb/tb.v|
 !i113 1
 R10
+vtext_draw
+R1
+!i10b 1
+!s100 ]Wf^``C^n;2ZM6D8?9QRb3
+ILl3CX2ojO3FD0SnKzMUV82
+R2
+R0
+w1795578900
+8../text_draw.v
+F../text_draw.v
+L0 15
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
 vtop
 R1
 !i10b 1
-!s100 Mj3L?JC;LEYM<o36BbAkg0
-I_3YA?CIz1MHbW``zjnW]D1
+!s100 b80UjZjRZmMWFKZIK]_770
+I0`DDQ=4dU?WXnZQ6?Y1470
 R2
 R0
-R11
+w1795584266
 8../top.v
 F../top.v
 L0 3
@@ -111,14 +131,14 @@ R10
 vvga_demo
 R1
 !i10b 1
-!s100 RhU>]GdL=jOUkPh^PbHR?1
-IDBhcN3eokic[=abfG<;nF2
+!s100 f=QCMIA:RdX?SY:<NZLC[2
+I_GlD8@9z2]f?3CCWnmS2_1
 R2
 R0
-R3
-R4
-R5
-L0 13
+w1795584239
+8../vga_demo.v
+F../vga_demo.v
+L0 9
 R6
 r1
 !s85 0
