@@ -49,9 +49,10 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
     hex7seg H3 (num_ones, HEX3);
     hex7seg H4 (num_tens, HEX4);
 
-    bin6_to_bcd B1 (stop_number, num_tens, num_ones);
     assign HEX2 = 7'b1111111;
     assign stop_number = SW[5:0];
+    bin6_to_bcd B1 (stop_number, num_tens, num_ones);
+
 
     // Ball animation variable declarations
     reg [7:0] angle = 8'b0;
@@ -754,6 +755,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
             6'd2: num_to_angle = 9'd235;
             6'd25: num_to_angle = 9'd242;
             6'd17: num_to_angle = 9'd249;
+            default: num_to_angle = 9'd0;
         endcase
     endfunction
 
@@ -772,6 +774,7 @@ module vga_demo (CLOCK_50, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, V
             angle <= 8'd191;
             ani_state <= IDLE;
             spin_counter <= 0;
+            revolution_counter <= 0;
             speed_adj <= 0;
         end
         else begin
