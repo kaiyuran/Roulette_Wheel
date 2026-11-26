@@ -795,7 +795,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
                 DRAW: begin
                     stop_angle <= num_to_angle(winning_number);
 
-                    if (revolution_counter == 4 && angle == stop_angle) begin
+                    if (revolution_counter == 5 && angle == stop_angle) begin
                     // if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
                         ani_state <= IDLE;
                     end
@@ -806,7 +806,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
                         // ----- Acceleration logic ------
                         speed_adj <= speed_adj + acceleration;
                         
-                        if (revolution_counter > 3) begin
+                        if (revolution_counter > 4) begin
                             if (jerk_count == JERK_STEPS - 1) begin
                                 jerk_count <= 0;
                                 if (acceleration < MAX_ACCELERATION)
