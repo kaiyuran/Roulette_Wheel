@@ -744,15 +744,17 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
         endcase
     endfunction
 
-    reg [28:0] spin_counter = 0;
-    reg [3:0] revolution_counter = 0;
-    reg [8:0] stop_angle;
-    parameter SPIN_TICK = 28'd24999999;
-    parameter INITIAL_ACCELERATION = 19'd500000;
-    parameter JERK_FACTOR = 1'd2;
-    parameter STOP_FACTOR = 20'd1000;
-    reg [100:0] speed_adj;
-    reg [99:0] acceleration;
+    reg [31:0] spin_counter = 0;
+    reg [3:0]  revolution_counter = 0;
+    reg [8:0]  stop_angle;
+    reg [5:0]  jerk_count = 0;                // steps since the last jerk
+    parameter SPIN_TICK            = 195312;  // ~1 turn/s at the start (board)
+    parameter INITIAL_ACCELERATION = 500;     // tune for the board
+    parameter JERK_FACTOR          = 2;
+    parameter JERK_STEPS           = 32;      // multiply acceleration every 32 steps
+    parameter MAX_ACCELERATION     = 50000;   // cap so it can't overflow
+    reg [31:0] speed_adj;
+    reg [31:0] acceleration;
     
     hex7seg H5 (revolution_counter, HEX5);
 
@@ -764,24 +766,25 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
             revolution_counter <= 0;
             speed_adj <= 0;
             acceleration <= INITIAL_ACCELERATION;
+            jerk_count <= 0;
         end
         else begin
             case(ani_state)
                 IDLE: begin 
-                    if (KEY[1] == 0) begin
+                    if (KEY[1] == 0 || start_spin) begin
                         ani_state <= DRAW;
                         spin_counter <= 0;
                         revolution_counter <= 0;
                         speed_adj <= 0;
                         acceleration <= INITIAL_ACCELERATION;
+                        jerk_count <= 0;
                     end
                 end
                 DRAW: begin
-                    stop_angle <= num_to_angle(stop_number);
+                    stop_angle <= num_to_angle(winning_number);
 
-                    // if (revolution_counter == 2 && angle == stop_angle) // 67
-                    if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
-                        draw_state <= ERASE;
+                    if (revolution_counter == 5 && angle == stop_angle) begin
+                    // if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
                         ani_state <= IDLE;
                     end
                     else if (spin_counter == SPIN_TICK + speed_adj && draw_state == ERASE
@@ -791,9 +794,14 @@ module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0,
                         // ----- Acceleration logic ------
                         speed_adj <= speed_adj + acceleration;
                         
-                        if (revolution_counter > 2) begin
-                            if (speed_adj % (STOP_FACTOR * SPIN_TICK / 200) == 0)
-                                acceleration <= acceleration * JERK_FACTOR;
+                        if (revolution_counter > 4) begin
+                            if (jerk_count == JERK_STEPS - 1) begin
+                                jerk_count <= 0;
+                                if (acceleration < MAX_ACCELERATION)
+                                    acceleration <= acceleration * JERK_FACTOR;
+                            end
+                            else
+                                jerk_count <= jerk_count + 1;
                         end
                         // -------------------------------
                         if (angle == 8'd255) 
