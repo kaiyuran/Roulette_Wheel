@@ -1,16 +1,16 @@
-Fitter Status : Successful - Wed Nov 25 18:31:30 2026
+Fitter Status : Successful - Wed Nov 25 20:44:08 2026
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 Revision Name : roulette_main
 Top-level Entity Name : roulette_main
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 1,155 / 32,070 ( 4 % )
-Total registers : 522
+Logic utilization (in ALMs) : 8,897 / 32,070 ( 28 % )
+Total registers : 626
 Total pins : 98 / 457 ( 21 % )
 Total virtual pins : 0
-Total block memory bits : 1,870,848 / 4,065,280 ( 46 % )
-Total RAM Blocks : 230 / 397 ( 58 % )
+Total block memory bits : 1,879,040 / 4,065,280 ( 46 % )
+Total RAM Blocks : 231 / 397 ( 58 % )
 Total DSP Blocks : 3 / 87 ( 3 % )
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
