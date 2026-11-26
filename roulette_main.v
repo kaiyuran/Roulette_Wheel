@@ -132,6 +132,12 @@ module roulette_main (
         .winning_number(winning_number),
         .spin_done(spin_done),
 
+        .saved_name(saved_name), .balance(balance),
+        .result_valid(result_valid), .player_won(player_won), .invalid_bet(invalid_bet),
+        .bet_type(bet_type), .bet_number(bet_number), .wager(wager),
+        .typing_kind(typing_kind), .typing_amount(typing_amount),
+        .typing_number(typing_number), .typing_name(typing_name),
+
         .VGA_R(VGA_R),
         .VGA_G(VGA_G),
         .VGA_B(VGA_B),

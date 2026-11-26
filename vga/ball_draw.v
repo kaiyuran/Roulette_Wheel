@@ -1,5 +1,5 @@
 module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, 
-VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done);
+VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     parameter nX = 9; // VGA x bitwidth
     parameter nY = nX - 1;
 
@@ -34,6 +34,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done);
 
     reg [1:0] draw_state;
     reg [1:0] ani_state;
+    output wire idle;
 
     hex7seg H0 ({2'b0, draw_state}, HEX0);
     hex7seg H1 ({2'b0, ani_state}, HEX1);
@@ -71,7 +72,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done);
     localparam [8:0] BALL_COLOR = 9'b111111111;
 
     localparam BG = 2'd0, BALL = 2'd1, ERASE = 2'd2, DONE = 2'd3;
-    localparam IDLE = 2'd0, DRAW = 2'd1; 
+    assign idle = (draw_state == DONE);   // ball is not drawing
 
     reg [2:0] bx, by; // ball box counters
 
