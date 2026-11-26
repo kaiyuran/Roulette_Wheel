@@ -1,0 +1,50 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Modelsim/ModelSim_RNG
+vlfsr_32bit
+Z1 !s110 1795668997
+!i10b 1
+!s100 @D;PIoC2PfR=ClV11Mz7B1
+I5bSX_b2g95:zm[0=j2MR@2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1795667521
+8lfsr_32bit.v
+Flfsr_32bit.v
+L0 1
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z4 !s108 1795668997.000000
+!s107 lfsr_32bit.v|
+!s90 -reportprogress|300|lfsr_32bit.v|
+!i113 1
+Z5 tCvgOpt 0
+vtestbench
+R1
+!i10b 1
+!s100 H]]J]a6OCjc3313j>8dJc1
+I2fJIFNm3]`Cd;K2AkU@S20
+R2
+R0
+w1795668978
+8RNG_testbench.v
+FRNG_testbench.v
+L0 3
+R3
+r1
+!s85 0
+31
+R4
+!s107 RNG_testbench.v|
+!s90 -reportprogress|300|RNG_testbench.v|
+!i113 1
+R5

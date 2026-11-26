@@ -1,0 +1,50 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Modelsim/ModelSim_Game_FSM
+vroulette_game_fsm
+Z1 !s110 1795672142
+!i10b 1
+!s100 AhQFo`5^doBC4fOV<TIhH0
+I<h=POg>_:ZWkEh6_CMY7g1
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1795667521
+8../../roulette_game_fsm.v
+F../../roulette_game_fsm.v
+L0 1
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z4 !s108 1795672142.000000
+!s107 ../../roulette_game_fsm.v|
+!s90 -reportprogress|300|../../roulette_game_fsm.v|
+!i113 1
+Z5 tCvgOpt 0
+vtestbench
+R1
+!i10b 1
+!s100 CDaF8P7HS2RzJIDeo[D]42
+I29FAf8J4ezXlYonIbXTLT1
+R2
+R0
+w1795672130
+8Game_FSM_testbench.v
+FGame_FSM_testbench.v
+L0 3
+R3
+r1
+!s85 0
+31
+R4
+!s107 Game_FSM_testbench.v|
+!s90 -reportprogress|300|Game_FSM_testbench.v|
+!i113 1
+R5
