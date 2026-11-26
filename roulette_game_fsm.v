@@ -75,24 +75,67 @@ module roulette_game_fsm (
     // Win calculation
     //
     // Custom wheel:
-    //   Odd  = red
-    //   Even = black
+    //  Red = 1, Black = 0
+    // Based on the standard European roulette wheel layout, with 0 as green autolose
     //   Zero = automatic loss
     // ------------------------------------------------------------
 
+    reg isRed;
+    always @(*) begin
+        case (winning_number)
+            6'd32: isRed = 1'b1;
+            6'd15: isRed = 1'b0;
+            6'd19: isRed = 1'b1;
+            6'd4: isRed = 1'b0;
+            6'd21: isRed = 1'b1;
+            6'd2: isRed = 1'b0;
+            6'd25: isRed = 1'b1;
+            6'd17: isRed = 1'b0;
+            6'd34: isRed = 1'b1;
+            6'd6: isRed = 1'b0;
+            6'd27: isRed = 1'b1;
+            6'd13: isRed = 1'b0;
+            6'd36: isRed = 1'b1;
+            6'd11: isRed = 1'b0;
+            6'd30: isRed = 1'b1;
+            6'd8: isRed = 1'b0;
+            6'd23: isRed = 1'b1;
+            6'd10: isRed = 1'b0;
+            6'd5: isRed = 1'b1;
+            6'd24: isRed = 1'b0;
+            6'd16: isRed = 1'b1;
+            6'd33: isRed = 1'b0;
+            6'd1: isRed = 1'b1;
+            6'd20: isRed = 1'b0;
+            6'd14: isRed = 1'b1;
+            6'd31: isRed = 1'b0;
+            6'd9: isRed = 1'b1;
+            6'd22: isRed = 1'b0;
+            6'd18: isRed = 1'b1;
+            6'd29: isRed = 1'b0;
+            6'd7: isRed = 1'b1;
+            6'd28: isRed = 1'b0;
+            6'd12: isRed = 1'b1;
+            6'd35: isRed = 1'b0;
+            6'd3: isRed = 1'b1;
+            6'd26: isRed = 1'b0;
+            default: isRed = 1'b0;  // 
+        endcase
+    end
     wire win;
 
     assign win =
-        ((bet_type == CMD_RED) &&
-         (winning_number != 6'd0) &&
-         winning_number[0]) ||
+    (winning_number != 6'd0) &&
+    (winning_number <= 6'd36) &&
+    (
+        ((bet_type == CMD_RED) && isRed) ||
 
-        ((bet_type == CMD_BLACK) &&
-         (winning_number != 6'd0) &&
-         !winning_number[0]) ||
+        ((bet_type == CMD_BLACK) && !isRed) ||
 
         ((bet_type == CMD_NUMBER) &&
-         (bet_number == winning_number));
+        (bet_number == winning_number))
+    );
+
 
     // ------------------------------------------------------------
     // Payout calculations
@@ -112,8 +155,8 @@ module roulette_game_fsm (
     wire colour_overflow;
     wire number_overflow;
 
-    assign colour_overflow = (wager > (remaining_room >> 1)); // div by 2
-    assign number_overflow = (wager > (remaining_room / 32'd30)); //div by 30 form roulette rules
+    assign colour_overflow = (wager > (remaining_room >> 1));  // div by 2
+    assign number_overflow = (wager > (remaining_room / 32'd30));  //div by 30 form roulette rules
 
     // ------------------------------------------------------------
     // 1. NEXT-STATE LOGIC
@@ -216,7 +259,8 @@ module roulette_game_fsm (
 
                         if (bet_type == CMD_NUMBER) begin
                             if (number_overflow) balance <= MAX_BALANCE;
-                            else balance <= balance + (wager * 32'd30);
+                            else
+                                balance <= balance + (wager * 32'd31); //31 because return bet amt too
 
                         end else begin
                             if (colour_overflow) balance <= MAX_BALANCE;
