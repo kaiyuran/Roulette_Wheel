@@ -71,7 +71,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     localparam signed [3:0] R_ball = 3; // radius -> box is (2R+1) x (2R+1) = 7x7
     localparam [8:0] BALL_COLOR = 9'b111111111;
 
-    localparam BG = 2'd0, BALL = 2'd1, ERASE = 2'd2, DONE = 2'd3;
+    localparam BG = 2'd0, IDLE = 2'd0, BALL = 2'd1,DRAW = 2'd1, ERASE = 2'd2, DONE = 2'd3;
     assign idle = (draw_state == DONE);   // ball is not drawing
 
     reg [2:0] bx, by; // ball box counters
