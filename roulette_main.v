@@ -98,6 +98,7 @@ module roulette_main (
     roulette_game_fsm game (
         .CLOCK_50(CLOCK_50),
         .reset(reset),
+        .SW(SW),
 
         .command_valid(command_valid),
         .command_type(command_type),

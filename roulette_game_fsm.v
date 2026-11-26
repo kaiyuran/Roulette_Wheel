@@ -236,7 +236,7 @@ module roulette_game_fsm (
                             balance        <= balance - bet_amount;
 
                             // Select a winning number from 0 to 36.
-                            winning_number <= (SW[9]) ? SW[5:0] : rand37;
+                            winning_number <= (SW[9] && SW[5:0] <= 6'd36) ? SW[5:0] : rand37;
 
                             // Start pulse. The ball module sees it on
                             // the next clock edge, when the new
