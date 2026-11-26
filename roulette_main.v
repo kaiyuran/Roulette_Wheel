@@ -16,10 +16,15 @@ module roulette_main (
     output wire VGA_BLANK_N,
     output wire VGA_SYNC_N,
     output wire VGA_CLK,
-    output wire [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5
+    output wire [6:0] HEX0,
+    HEX1,
+    HEX2,
+    HEX3,
+    HEX4,
+    HEX5
 );
 
-    localparam [2:0] CMD_NAME = 3'd4;
+    parameter [2:0] CMD_NAME = 3'd4;
 
     wire reset = ~KEY[0];
 
@@ -72,7 +77,7 @@ module roulette_main (
         .random_num(random_num)
     );
 
-    // Accepted game values
+    // Game values
     wire [31:0] balance;
     wire [31:0] saved_name;
     wire [31:0] wager;
@@ -118,25 +123,33 @@ module roulette_main (
         .spinning(spinning)
     );
 
-    // Debug output
+    // Debug output on ledr
     assign LEDR = {invalid_bet, result_valid, player_won, spinning, winning_number};
 
-    // Wheel display: display must expose these three game ports and
-    // pass them to ball_draw. HEX debug outputs are left unconnected.
+    // Display
     display DISPLAY (
         .CLOCK_50(CLOCK_50),
         .SW(SW),
         .KEY(KEY),
 
+        // For spinning the wheel, spinning is trigger to start, spin done is trigger that it finished
         .spinning(spinning),
         .winning_number(winning_number),
         .spin_done(spin_done),
 
-        .saved_name(saved_name), .balance(balance),
-        .result_valid(result_valid), .player_won(player_won), .invalid_bet(invalid_bet),
-        .bet_type(bet_type), .bet_number(bet_number), .wager(wager),
-        .typing_kind(typing_kind), .typing_amount(typing_amount),
-        .typing_number(typing_number), .typing_name(typing_name),
+        // Text box inputs
+        .saved_name(saved_name),
+        .balance(balance),
+        .result_valid(result_valid),
+        .player_won(player_won),
+        .invalid_bet(invalid_bet),
+        .bet_type(bet_type),
+        .bet_number(bet_number),
+        .wager(wager),
+        .typing_kind(typing_kind),
+        .typing_amount(typing_amount),
+        .typing_number(typing_number),
+        .typing_name(typing_name),
 
         .VGA_R(VGA_R),
         .VGA_G(VGA_G),
@@ -153,50 +166,6 @@ module roulette_main (
         .HEX4(HEX4),
         .HEX5(HEX5)
     );
-
-    // TODO: Connect a text renderer through the display's VGA pixel
-    // selection logic. Typing: typing_kind, typing_amount, typing_number,
-    // typing_name, typing_name_length. Accepted: saved_name, bet_type,
-    // bet_number, wager, balance. Status: invalid_bet, result_valid,
-    // player_won. The adapter can write one pixel at a time.
-
-    /*
-    ============================================================
-    TODO: Instantiate and connect your VGA/text module here.
-
-    things needed:
-    TEXT: 
-    2 digits for bet type: num selected, or r or b
-    7 digits for bet amt: nums
-    4 digits for name: letters
-    2 digits for curr typing type: BA(bet amt), BN(bet #), PN(player name)
-    7 digits for curr typing: letters and num
-
-    need to instantiate 22 of the letter modules
-    
-    make a 3 to 1 mux for currtyping
-
-    if digit not needed, send some sort of null char to indicate blank
-
-
-    Typing area:
-    typing_kind, setup 8 digit display, use a mux to select what to display
-
-    Accepted values:
-    saved_name, bet_type, bet_number, wager, balance
-
-    Game result:
-    winning_number, invalid_bet, result_valid, player_won
-
-    Wheel:
-    spinning, winning_number
-    Connect the animation's completion output to spin_done.
-    spin_done must pulse for at least one CLOCK_50 cycle; it is undriven
-    until the animation is connected. VGA outputs are also undriven.
-
-    VGA output pins are undriven until the module is connected.
-    ============================================================
-    */
 
 
 endmodule

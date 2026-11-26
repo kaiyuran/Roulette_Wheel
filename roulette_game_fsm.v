@@ -79,12 +79,12 @@ module roulette_game_fsm (
         else if (random_num[5:0] <= MAX_NUMBER)  rand37 <= random_num[5:0];
 
     // ------------------------------------------------------------
-    // Win calculation
+    // Win checks
     //
     // Custom wheel:
     //  Red = 1, Black = 0
-    // Based on the standard European roulette wheel layout, with 0 as green autolose
-    //   Zero = automatic loss
+    // Based on the standard roulette wheel layout, with 0 as green autolose
+    //   Zero = automatic loss in out game
     // ------------------------------------------------------------
 
     reg isRed;
@@ -146,15 +146,13 @@ module roulette_game_fsm (
 
     // ------------------------------------------------------------
     // Payout calculations
-    //
-    // The wager has already been subtracted from balance.
-    // A win returns:
-    //   Red/black: 2 times wager
-    //   Number:    30 times wager
+    //   Red/black: 2x payout
+    //   Number:    30x payout
     // ------------------------------------------------------------
 
     wire [31:0] remaining_room;
 
+    // The maximum amount that can be added to the balance without overflowing beyonf 32'hFFFFFFFF
     assign remaining_room = MAX_BALANCE - balance;
 
     // If wager is greater than this limit, the payout would make
@@ -219,7 +217,7 @@ module roulette_game_fsm (
             // Default: no new spin start this cycle.
             spinning <= 1'b0;
 
-            // A submitted name can update in any game state.
+            // update saved name if load_name is high
             if (load_name) saved_name <= player_name;
 
             case (state)
@@ -255,7 +253,7 @@ module roulette_game_fsm (
                 end
 
                 SPIN: begin
-                    // Wait for spin_done from the animation.
+                    // do nothing rlly, just wait for spin_done
                 end
 
                 PAY: begin
