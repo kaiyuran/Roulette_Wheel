@@ -15,6 +15,7 @@ module text_draw #(
     input  wire [nX-1:0] x0,                // top-left corner of the string
     input  wire [nY-1:0] y0,
     input  wire [8*N-1:0] str,              // ASCII; leftmost character in the MSBs
+    input  wire [7:0] len,                  // characters to draw (1..N), from the left of str
     input  wire [COLOR_DEPTH-1:0] fg, bg,   // text / background colours
     input  wire opaque,                     // 1: also paint bg pixels (overwrites old text)
     output wire [nX-1:0] VGA_x,
@@ -23,7 +24,8 @@ module text_draw #(
     output wire VGA_write,
     output wire done
 );
-    localparam GW = 12, GH = 16;            // glyph size; GW*GH = 192 bits per glyph
+    localparam FW = 12, FH = 16;            // glyph size in the font ROM (192 bits per glyph)
+    localparam GW = 6,  GH = 8;             // drawn size: every second ROM pixel
 
     reg        busy;
     reg [7:0]  ci;                          // character index
@@ -40,7 +42,7 @@ module text_draw #(
     end
 
     // font ROM: 1 bit wide, address = gidx*192 + py*12 + px (13 bits, max 6911)
-    wire [12:0] addr = gidx * (GW*GH) + py * GW + px;
+    wire [12:0] addr = gidx * (FW*FH) + (2*py + 1) * FW + (2*px + 1);
     wire        bit_q;
     object_mem FONT (.address(addr), .clock(Clock), .q(bit_q));
         defparam FONT.n = 1;
@@ -63,7 +65,7 @@ module text_draw #(
             s_x     <= x0 + ci * GW + px;
             s_y     <= y0 + py;
             s_known <= known;
-            s_last  <= busy && ci == N-1 && py == GH-1 && px == GW-1;
+            s_last  <= busy && ci == len-1 && py == GH-1 && px == GW-1;
 
             if (!busy) begin
                 if (go) begin busy <= 1'b1; ci <= 8'd0; px <= 4'd0; py <= 4'd0; end
@@ -72,7 +74,7 @@ module text_draw #(
                 px <= 4'd0;
                 if (py == GH-1) begin
                     py <= 4'd0;
-                    if (ci == N-1) busy <= 1'b0;
+                    if (ci == len-1) busy <= 1'b0;
                     else           ci   <= ci + 8'd1;
                 end
                 else py <= py + 4'd1;
