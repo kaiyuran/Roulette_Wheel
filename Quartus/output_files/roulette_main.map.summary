@@ -1,13 +1,13 @@
-Analysis & Synthesis Status : Successful - Wed Nov 25 18:29:45 2026
+Analysis & Synthesis Status : Successful - Wed Nov 25 20:41:05 2026
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 Revision Name : roulette_main
 Top-level Entity Name : roulette_main
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 518
+Total registers : 620
 Total pins : 98
 Total virtual pins : 0
-Total block memory bits : 1,870,848
+Total block memory bits : 1,879,040
 Total DSP Blocks : 3
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
