@@ -70,6 +70,13 @@ module roulette_game_fsm (
         ((command_type != CMD_NUMBER) ||
          ((selected_number >= 6'd1) &&
           (selected_number <= MAX_NUMBER)));
+        
+    // Latest LFSR value in 0..36. The low 6 bits are 0..63; values above 36 are
+    // skipped, so 0..36 stay equally likely. No divider, so it meets 50 MHz.
+    reg [5:0] rand37;
+    always @(posedge CLOCK_50)
+        if (reset)                               rand37 <= 6'd0;
+        else if (random_num[5:0] <= MAX_NUMBER)  rand37 <= random_num[5:0];
 
     // ------------------------------------------------------------
     // Win calculation
@@ -230,7 +237,7 @@ module roulette_game_fsm (
                             balance        <= balance - bet_amount;
 
                             // Select a winning number from 0 to 36.
-                            winning_number <= random_num % (MAX_NUMBER + 1'b1);
+                            winning_number <= rand37;
 
                             // Start pulse. The ball module sees it on
                             // the next clock edge, when the new
