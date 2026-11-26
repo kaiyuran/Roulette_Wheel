@@ -158,21 +158,23 @@ module display (
     reg [2:0]    f;                        // field being drawn
     reg [nX-1:0] tx0;
     reg [nY-1:0] ty0;
-    reg [55:0]   tstr;
+    reg [55:0]   tstr;                     // left-justified; only the first tlen characters are drawn
+    reg [7:0]    tlen;
 
+    // Fields sit in the green corners only (checked against roulette_320_9.mif).
+    // Rows at y=2 / y=222 fit 8 characters; rows at y=20 / y=204 fit 6.
     always @(*)
         case (f)
-            3'd0:    begin tx0 = 9'd2;   ty0 = 8'd2;   tstr = {saved_name, "   "}; end   // name (4)
-            3'd1:    begin tx0 = 9'd2;   ty0 = 8'd20;  tstr = bal_str[55:0]; end         // balance (7)
-            3'd2:    begin tx0 = 9'd234; ty0 = 8'd2;   tstr = {bet_type_str, "     "}; end // bet type (2)
-            3'd3:    begin tx0 = 9'd234; ty0 = 8'd20;  tstr = wager_str[55:0]; end       // bet amount (7)
-            3'd4:    begin tx0 = 9'd2;   ty0 = 8'd204; tstr = {kind_str, "     "}; end   // typing type (2)
-            3'd5:    begin tx0 = 9'd2;   ty0 = 8'd222; tstr = typed_str; end             // typing (7)
-            3'd6:    begin tx0 = 9'd234; ty0 = 8'd204;                                   // result
-                           tstr = result_valid ? {"NUM  ", 8'h30 + {4'd0, win_t},
-                                                           8'h30 + {4'd0, win_o}}
+            3'd0:    begin tx0 = 9'd2;   ty0 = 8'd2;   tlen = 8'd7; tstr = status_str; end                  // status
+            3'd1:    begin tx0 = 9'd2;   ty0 = 8'd20;  tlen = 8'd4; tstr = {saved_name, "   "}; end          // name
+            3'd2:    begin tx0 = 9'd276; ty0 = 8'd2;   tlen = 8'd7; tstr = bal_str[55:0]; end               // balance
+            3'd3:    begin tx0 = 9'd282; ty0 = 8'd20;  tlen = 8'd6;                                         // result
+                           tstr = result_valid ? {"NUM ", 8'h30 + {4'd0, win_t}, 8'h30 + {4'd0, win_o}, " "}
                                                : "       "; end
-            default: begin tx0 = 9'd234; ty0 = 8'd222; tstr = status_str; end          // status
+            3'd4:    begin tx0 = 9'd2;   ty0 = 8'd204; tlen = 8'd2; tstr = {kind_str, "     "}; end          // typing type
+            3'd5:    begin tx0 = 9'd2;   ty0 = 8'd222; tlen = 8'd7; tstr = typed_str; end                   // typing
+            3'd6:    begin tx0 = 9'd306; ty0 = 8'd204; tlen = 8'd2; tstr = {bet_type_str, "     "}; end      // bet type
+            default: begin tx0 = 9'd276; ty0 = 8'd222; tlen = 8'd7; tstr = wager_str[55:0]; end            // bet amount
         endcase
 
     // ------------------------------------------------------------
@@ -208,8 +210,8 @@ module display (
 
     text_draw TXT (
         .Clock(CLOCK_50), .Resetn(Resetn), .go(tgo),
-        .x0(tx0), .y0(ty0), .str(tstr),
-        .fg(9'b111_111_111), .bg(9'b000_000_000), .opaque(1'b1),
+        .x0(tx0), .y0(ty0), .str(tstr), .len(tlen),
+        .fg(9'b111_111_111), .bg(9'b000_011_001), .opaque(1'b1),
         .VGA_x(t_x), .VGA_y(t_y), .VGA_color(t_color),
         .VGA_write(t_write), .done(t_done));
         defparam TXT.nX = nX;
