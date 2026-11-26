@@ -123,7 +123,7 @@ module roulette_main (
 
     // Wheel display: display must expose these three game ports and
     // pass them to ball_draw. HEX debug outputs are left unconnected.
-    display wheel_display (
+    display DISPLAY (
         .CLOCK_50(CLOCK_50),
         .SW(SW),
         .KEY(KEY),
