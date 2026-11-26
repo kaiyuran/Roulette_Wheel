@@ -71,8 +71,8 @@ module roulette_game_fsm (
          ((selected_number >= 6'd1) &&
           (selected_number <= MAX_NUMBER)));
 
-    // Latest LFSR value in 0..36. The low 6 bits are 0..63; values above 36 are
-    // skipped, so 0..36 stay equally likely. No divider, so it meets 50 MHz.
+    // Latest LFSR value in 0->36. The bottom 6 bits are 0->63; values above 36 are
+    // skipped
     reg [5:0] rand37;
     always @(posedge CLOCK_50)
         if (reset) rand37 <= 6'd0;
@@ -145,7 +145,7 @@ module roulette_game_fsm (
 
 
     // ------------------------------------------------------------
-    // Payout calculations
+    // Payout
     //   Red/black: 2x payout
     //   Number:    30x payout
     // ------------------------------------------------------------
@@ -164,7 +164,7 @@ module roulette_game_fsm (
     assign number_overflow = (wager > (remaining_room / 32'd30));  //div by 30 form roulette rules
 
     // ------------------------------------------------------------
-    // 1. NEXT-STATE LOGIC
+    // Next State Logic
     // ------------------------------------------------------------
 
     always @(*) begin
@@ -192,7 +192,7 @@ module roulette_game_fsm (
     end
 
     // ------------------------------------------------------------
-    // 2. STATE REGISTER AND GAME ACTIONS
+    //  State Logic
     // ------------------------------------------------------------
 
     always @(posedge CLOCK_50) begin
