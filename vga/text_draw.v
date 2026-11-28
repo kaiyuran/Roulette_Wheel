@@ -8,10 +8,10 @@ module text_draw #(
     input wire go,                          // 1-clock start pulse
     input wire [nX-1:0] x0,                 // Top-left corner of the string
     input wire [nY-1:0] y0,
-    input wire [8*N-1:0] str,               // ASCII, leftmost character in the top bits
+    input wire [8*N-1:0] str,       
     input wire [7:0] len,                   // How many characters to draw (1..N)
     input wire [COLOR_DEPTH-1:0] fg, bg,    // Text colour, background colour
-    input wire opaque,                      // 1 = also paint background pixels (erases old text)
+    input wire opaque,                     
     output wire [nX-1:0] VGA_x,
     output wire [nY-1:0] VGA_y,
     output wire [COLOR_DEPTH-1:0] VGA_color,
@@ -64,7 +64,7 @@ module text_draw #(
     end
 
     // ------------------------------------------------------------
-    // 2. Which glyph in the font: '0'-'9' -> 0..9, 'A'-'Z' -> 10..35
+    // Glpyh Type
     // ------------------------------------------------------------
     wire [7:0] ch = str[8*(N-1-char_num) +: 8];     // Current character
 
@@ -77,9 +77,8 @@ module text_draw #(
 
     // ------------------------------------------------------------
     // 3. Font ROM lookup (1 bit per pixel, 12 x 16 = 192 bits per glyph)
-    //    Reading only the odd rows and columns shrinks 12 x 16 to 6 x 8.
     // ------------------------------------------------------------
-    wire [3:0]  rom_col = 2*col + 1;
+    wire [3:0]  rom_col = 2*col + 1; // Read only the odd rows and columns
     wire [3:0]  rom_row = 2*row + 1;
     wire [12:0] addr    = glyph * (ROM_W*ROM_H) + rom_row * ROM_W + rom_col;
     wire        font_bit;                           // 1 = part of the letter
