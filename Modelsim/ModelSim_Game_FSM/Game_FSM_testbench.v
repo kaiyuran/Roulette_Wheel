@@ -70,7 +70,7 @@ module testbench ();
         #20 reset <= 1'b0;
 
         // --------------------------------------------------------
-        // Test 1: Change player name to KAIY
+        // 1: Change player name to KAIY
         // Expected: saved_name becomes "KAIY".
         // --------------------------------------------------------
 
@@ -78,7 +78,7 @@ module testbench ();
         #10 load_name <= 1'b0;
 
         // --------------------------------------------------------
-        // Test 2: Red bet, $100, winning number 32
+        // 2: Red, $100, winning number 32
         // 32 is red
         //
         // Expected:
@@ -104,7 +104,7 @@ module testbench ();
         #30;
 
         // --------------------------------------------------------
-        // Test 3: Black bet, $100, winning number 32
+        // 3: Black, $100, winning number 32
         // 32 is red, so lose
         //
         // Expected:
@@ -127,10 +127,12 @@ module testbench ();
         #30;
 
         // --------------------------------------------------------
-        // Test 4: Number bet, $10 on 17; winning number 17.
+        // 4: Number, $10 on 17; winning number 17.
         //
         // Current code returns 31 times the wager.
-        // Expected balance: 1000 -> 990 -> 1300.
+        // Expected:
+        //   balance: 1000 -> 990 -> 1300.
+        //   player_won = 1
         // --------------------------------------------------------
 
         random_num <= 32'd17;
@@ -149,7 +151,7 @@ module testbench ();
         #30;
 
         // --------------------------------------------------------
-        // Test 5: Red bet, $100, winning number 0
+        // 5: Red, $100, winning number 0
         // Red bet automatically loses.
         //
         // Expected balance: 1300 -> 1200.
@@ -170,13 +172,13 @@ module testbench ();
         #30;
 
         // --------------------------------------------------------
-        // Test 6: Red bet, $5000
+        // 6: Red, $5000
         // Bet more money than the balance
         //
         // Expected:
         //   invalid_bet = 1
         //   balance remains 1200
-        //   no spin starts
+        //   no spin
         // --------------------------------------------------------
 
         command_type  <= CMD_RED;

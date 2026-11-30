@@ -4,7 +4,7 @@
 This FSM has the following states:
 1. STATE_IDLE:
 2. STATE_BET_AMOUNT: Waiting for the user to enter a bet amount (digits only) then move to STATE_SUBMIT
-3. STATE_NUMBER_BET: Waiting for the user to enter a number to bet on (1-30) then move to STATE_BET_AMOUNT
+3. STATE_NUMBER_BET: Waiting for the user to enter a number to bet on (1-36) then move to STATE_BET_AMOUNT
 4. STATE_ENTER_NAME: take in a 4 character name for the player then move to STATE_SUBMIT
 5. STATE_SUBMIT: set command_valid to 1 if everythings fine then go back to STATE_IDLE
 
@@ -193,6 +193,18 @@ module Keyboard_Command_FSM (
                                 (selected_number <= MAX_NUMBER)) begin
                                 bet_amount <= 32'd0; //reset bet amount to 0 before moving to STATE_BET_AMOUNT
                             end
+
+                        end else if (last_data_received == KEY_BKSP) begin
+                            if (number_started) begin
+                                if (selected_number < 10) begin  // case where only 1 digit is left, reset to 0 and set number_started to false
+                                    selected_number <= 6'd0;
+                                    number_started  <= 1'b0;
+                                end else begin  // Remove the last decimal digit
+                                    selected_number <= selected_number / 6'd10;
+                                end
+                            end
+
+
                         end else if (digit_valid) begin
                             if (!number_started) begin
                                 selected_number <= digit;
@@ -205,8 +217,11 @@ module Keyboard_Command_FSM (
                 end
 
                 STATE_BET_AMOUNT: begin // makes sure a bet amount is entered before moving to the next state
-                    if (unique_key_pressed && (last_data_received != KEY_ENTER)) begin
-                        if (digit_valid) begin
+                    if (unique_key_pressed) begin
+                        if (last_data_received == KEY_BKSP) begin
+                            bet_amount <= bet_amount / 32'd10;
+
+                        end else if (digit_valid) begin
                             bet_amount <= bet_amount * 10 + digit;
                         end
                     end

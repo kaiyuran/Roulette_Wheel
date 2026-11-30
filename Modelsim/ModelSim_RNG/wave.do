@@ -28,7 +28,7 @@ add wave -noupdate -label player_won /testbench/player_won
 add wave -noupdate -label result_valid /testbench/result_valid
 add wave -noupdate -label invalid_bet /testbench/invalid_bet
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {80000 ps} 0}
+WaveRestoreCursors {{Cursor 1} {233594 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 128
 configure wave -valuecolwidth 38
