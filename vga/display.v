@@ -60,8 +60,8 @@ module display (
     reg spin_pending, spin_running;
     reg refresh_req; // A text redraw is wanted
     reg tbusy; // Text redraw in progress
-    reg ge_active; // game_end owns the screen
-    wire ge_done; // game_end finished (unused until the text overlay)
+    reg ge_active; // Game_end owns the screen
+    wire ge_done; // Game_end finished drawing its MIF
     wire game_over = |gameWinState;
     wire spin_go = spin_pending & ~tbusy & ~refresh_req & ~game_over;
 
@@ -70,6 +70,14 @@ module display (
             ge_active <= 1'b0;
         else if (game_over && !tbusy && ball_idle && !spin_running)
             ge_active <= 1'b1;
+
+    // End-screen text: starts once game_end has finished drawing
+    reg ge_done_q;
+    always @(posedge CLOCK_50)
+        ge_done_q <= Resetn ? ge_done : 1'b0;
+
+    wire end_mode = ge_active & ge_done;
+    wire ge_done_rise = ge_done & ~ge_done_q;
 
     always @(posedge CLOCK_50)
         if (!Resetn) begin
@@ -136,7 +144,14 @@ module display (
 
     // Fields sit in the green corners only (checked against roulette_320_9.mif).
     // Rows at y=2 / y=222 fit 8 characters; rows at y=20 / y=204 fit 6.
+    // End screen: name and balance boxes (same position on win and lose screens)
     always @(*)
+        if (end_mode)
+            case (f)
+                3'd0: begin tx0 = 9'd230; ty0 = 8'd126; tlen = 8'd4; tstr = {saved_name, "   "}; end // Name
+                default: begin tx0 = 9'd185; ty0 = 8'd166; tlen = 8'd7; tstr = bal_str[55:0]; end // Balance
+            endcase
+        else
         case (f)
             3'd0: begin tx0 = 9'd2; ty0 = 8'd2; tlen = 8'd7; tstr = status_str; end // Status
             3'd1: begin tx0 = 9'd2; ty0 = 8'd20; tlen = 8'd4; tstr = {saved_name, "   "}; end // Name
@@ -155,7 +170,8 @@ module display (
     reg [19:0] tick;
     reg tgo;
     wire t_done;
-    wire can_start = ball_idle & ~spin_running & ~game_over;
+    wire can_start = ball_idle & ~spin_running & (~game_over | end_mode); // Text again once the end screen is drawn
+    wire [2:0] last_f = end_mode ? 3'd1 : NF-1; // End screen has 2 fields, HUD has 8
 
     always @(posedge CLOCK_50)
         if (!Resetn) begin
@@ -165,7 +181,7 @@ module display (
             tick <= tick + 20'd1;
             tgo <= 1'b0;
 
-            if (tick == 20'd0 || spinning || spin_done)
+            if (tick == 20'd0 || spinning || spin_done || ge_done_rise)
                 refresh_req <= 1'b1;
 
             if (!tbusy) begin
@@ -174,7 +190,7 @@ module display (
                 end
             end
             else if (t_done) begin
-                if (f == NF-1) tbusy <= 1'b0;
+                if (f == last_f) tbusy <= 1'b0;
                 else begin f <= f + 3'd1; tgo <= 1'b1; end
             end
         end
