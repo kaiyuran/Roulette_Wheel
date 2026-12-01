@@ -26,8 +26,6 @@ module roulette_main (
 
     parameter [2:0] CMD_NAME = 3'd4;
 
-    wire reset = ~KEY[0];
-
     // Keyboard outputs
     wire command_valid;
     wire [2:0] command_type;
@@ -42,6 +40,18 @@ module roulette_main (
     wire [31:0] typing_amount = bet_amount;
     wire [5:0] typing_number = selected_number;
     wire [31:0] typing_name = player_name;
+
+    // Reset logic
+    reg [4:0] reset_counter = 5'd0;
+    wire initial_reset = reset_counter[4] & reset_counter[3] & reset_counter[2] 
+                         & reset_counter[1] & reset_counter[0];
+    wire reset = KEY[0] & initial_reset;
+
+    always @(posedge CLOCK_50) begin
+        if (!initial_reset) begin
+            reset_counter <= reset_counter + 1;
+        end
+    end
 
     // RNG signals
     wire [31:0] random_num;
