@@ -31,6 +31,7 @@ module roulette_game_fsm (
     output reg invalid_bet,
     output reg result_valid,
     output reg player_won,
+    output reg [1:0] gameWinState, // 0 = playing, 1 = win, 2 = lose
 
     // One-clock-cycle pulse to start the wheel
     output reg spinning
@@ -42,11 +43,12 @@ module roulette_game_fsm (
 
     parameter [ 2:0] CMD_RED     = 3'd1, CMD_BLACK = 3'd2, CMD_NUMBER = 3'd3;
 
-    parameter [ 1:0] WAIT_BET    = 2'd0, SPIN = 2'd1, PAY = 2'd2;
+    parameter [ 1:0] WAIT_BET    = 2'd0, SPIN = 2'd1, PAY = 2'd2, GAME_OVER = 2'd3;
 
     parameter [ 5:0] MAX_NUMBER  = 6'd36;
 
     parameter [31:0] MAX_BALANCE = 32'hFFFFFFFF;
+    parameter [31:0] WIN_BALANCE = 32'd20000;
 
     reg [1:0] state;
     reg [1:0] next_state;
@@ -182,7 +184,15 @@ module roulette_game_fsm (
             end
 
             PAY: begin
-                next_state = WAIT_BET;
+                next_state = GAME_OVER;
+            end
+
+            GAME_OVER: begin
+                // Check the updated balance after PAY. Hold here when finished.
+                if (balance == 32'd0 || balance > WIN_BALANCE)
+                    next_state = GAME_OVER;
+                else
+                    next_state = WAIT_BET;
             end
 
             default: begin
@@ -210,6 +220,7 @@ module roulette_game_fsm (
             invalid_bet    <= 1'b0;
             result_valid   <= 1'b0;
             player_won     <= 1'b0;
+            gameWinState   <= 2'd0;
             spinning       <= 1'b0;
 
         end else begin
@@ -255,6 +266,15 @@ module roulette_game_fsm (
 
                 SPIN: begin
                     // do nothing rlly, just wait for spin_done
+                end
+
+                GAME_OVER: begin
+                    if (balance == 32'd0)
+                        gameWinState <= 2'd2;
+                    else if (balance > WIN_BALANCE)
+                        gameWinState <= 2'd1;
+                    else
+                        gameWinState <= 2'd0;
                 end
 
                 PAY: begin
