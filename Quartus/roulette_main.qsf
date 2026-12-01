@@ -880,6 +880,7 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name VERILOG_FILE ../vga/game_end.v
 set_global_assignment -name VERILOG_FILE ../vga/bin32_to_ascii8.v
 set_global_assignment -name VERILOG_FILE ../rng/lfsr_32bit.v
 set_global_assignment -name VERILOG_FILE ../roulette_game_fsm.v
@@ -888,7 +889,6 @@ set_global_assignment -name VERILOG_FILE ../vga/ball_draw.v
 set_global_assignment -name VERILOG_FILE ../vga/display.v
 set_global_assignment -name VERILOG_FILE ../vga/helpers.v
 set_global_assignment -name VERILOG_FILE ../vga/object_mem.v
-set_global_assignment -name VERILOG_FILE ../vga/roulette_wheel.v
 set_global_assignment -name VERILOG_FILE ../vga/text_draw.v
 set_global_assignment -name VERILOG_FILE ../vga/vga_adapter.v
 set_global_assignment -name VERILOG_FILE ../vga/vga_address_translator.v
@@ -901,4 +901,5 @@ set_global_assignment -name VERILOG_FILE ../keyboard/Key_To_Digit.v
 set_global_assignment -name VERILOG_FILE ../keyboard/keyboard.v
 set_global_assignment -name VERILOG_FILE ../keyboard/Keyboard_Command_FSM.v
 set_global_assignment -name VERILOG_FILE ../keyboard/PS2_Controller.v
+set_global_assignment -name SOURCE_FILE db/roulette_main.cmp.rdb
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

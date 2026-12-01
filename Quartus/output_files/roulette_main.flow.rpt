@@ -1,5 +1,5 @@
 Flow report for roulette_main
-Mon Nov 30 16:36:16 2026
+Tue Dec 01 16:06:16 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -40,18 +40,18 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +---------------------------------+---------------------------------------------+
-; Flow Status                     ; Successful - Mon Nov 30 16:36:04 2026       ;
+; Flow Status                     ; Successful - Tue Dec 01 16:05:58 2026       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; roulette_main                               ;
 ; Top-level Entity Name           ; roulette_main                               ;
 ; Family                          ; Cyclone V                                   ;
 ; Device                          ; 5CSEMA5F31C6                                ;
 ; Timing Models                   ; Final                                       ;
-; Logic utilization (in ALMs)     ; 8,915 / 32,070 ( 28 % )                     ;
-; Total registers                 ; 628                                         ;
+; Logic utilization (in ALMs)     ; 9,093 / 32,070 ( 28 % )                     ;
+; Total registers                 ; 654                                         ;
 ; Total pins                      ; 98 / 457 ( 21 % )                           ;
 ; Total virtual pins              ; 0                                           ;
-; Total block memory bits         ; 1,879,040 / 4,065,280 ( 46 % )              ;
+; Total block memory bits         ; 2,927,616 / 4,065,280 ( 72 % )              ;
 ; Total DSP Blocks                ; 3 / 87 ( 3 % )                              ;
 ; Total HSSI RX PCSs              ; 0                                           ;
 ; Total HSSI PMA RX Deserializers ; 0                                           ;
@@ -67,7 +67,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/30/2026 16:31:39 ;
+; Start date & time ; 12/01/2026 15:59:46 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; roulette_main       ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id ;
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID               ; 10995770589209.179607429902512         ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID               ; 18691175257713.179615878643944         ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --          ; --         ;
 ; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; --          ; Top        ;
@@ -95,11 +95,11 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:19     ; 1.0                     ; 5115 MB             ; 00:00:27                           ;
-; Fitter               ; 00:03:50     ; 1.4                     ; 8079 MB             ; 00:25:53                           ;
-; Assembler            ; 00:00:09     ; 1.0                     ; 4978 MB             ; 00:00:09                           ;
-; Timing Analyzer      ; 00:00:11     ; 5.8                     ; 5543 MB             ; 00:00:55                           ;
-; Total                ; 00:04:29     ; --                      ; --                  ; 00:27:24                           ;
+; Analysis & Synthesis ; 00:00:33     ; 1.0                     ; 5100 MB             ; 00:00:44                           ;
+; Fitter               ; 00:05:14     ; 1.3                     ; 8101 MB             ; 00:29:40                           ;
+; Assembler            ; 00:00:17     ; 1.0                     ; 5008 MB             ; 00:00:13                           ;
+; Timing Analyzer      ; 00:00:17     ; 5.0                     ; 5579 MB             ; 00:01:00                           ;
+; Total                ; 00:06:21     ; --                      ; --                  ; 00:31:37                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -108,10 +108,10 @@ refer to the applicable agreement for further details.
 +----------------------+------------------+------------+------------+----------------+
 ; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
 +----------------------+------------------+------------+------------+----------------+
-; Analysis & Synthesis ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
+; Analysis & Synthesis ; chris            ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; chris            ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; chris            ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; chris            ; Windows 10 ; 10.0       ; x86_64         ;
 +----------------------+------------------+------------+------------+----------------+
 
 

@@ -1,37 +1,41 @@
 module display (
-    CLOCK_50,
-    SW,
-    KEY,
-    HEX5,
-    HEX4,
-    HEX3,
-    HEX2,
-    HEX1,
-    HEX0,
-    VGA_R,
-    VGA_G,
-    VGA_B,
-    VGA_HS,
-    VGA_VS,
-    VGA_BLANK_N,
-    VGA_SYNC_N,
-    VGA_CLK,
-    spinning,
-    winning_number,
-    spin_done,
+    input wire CLOCK_50,
+    input wire [9:0] SW,
+    input wire [3:0] KEY,
+    output wire [6:0] HEX5,
+    output wire [6:0] HEX4,
+    output wire [6:0] HEX3,
+    output wire [6:0] HEX2,
+    output wire [6:0] HEX1,
+    output wire [6:0] HEX0,
+    output wire [7:0] VGA_R,
+    output wire [7:0] VGA_G,
+    output wire [7:0] VGA_B,
+    output wire VGA_HS,
+    output wire VGA_VS,
+    output wire VGA_BLANK_N,
+    output wire VGA_SYNC_N,
+    output wire VGA_CLK,
+    input wire spinning,
+    input wire [5:0] winning_number,
+    output wire spin_done,
+
+    // Game win state, 0 = playing, 1 = win, 2 = lose
+    input wire [1:0] gameWinState,
+
     // Game values shown as text
-    saved_name,
-    balance,
-    result_valid,
-    player_won,
-    invalid_bet,
-    bet_type,
-    bet_number,
-    wager,
-    typing_kind,
-    typing_amount,
-    typing_number,
-    typing_name
+    input wire [31:0] saved_name, // 4 ASCII characters
+    input wire [31:0] balance,
+    input wire result_valid,
+    input wire player_won,
+    input wire invalid_bet,
+    input wire [2:0] bet_type, // 1 = red, 2 = black, 3 = number
+    input wire [5:0] bet_number,
+    input wire [31:0] wager,
+    input wire [1:0] typing_kind, // 0 = none, 1 = bet amount, 2 = bet number, 3 = name
+    input wire [31:0] typing_amount,
+    input wire [5:0] typing_number,
+    input wire [31:0] typing_name // 4 ASCII characters
 );
     parameter RESOLUTION = "320x240"; // "640x480" "320x240" "160x120"
     parameter COLOR_DEPTH = 9; // 9 6 3
@@ -42,49 +46,30 @@ module display (
     // Specify the number of bits needed for a Y (row) pixel coordinate on the VGA display
     parameter nY = (RESOLUTION == "640x480") ? 9 : ((RESOLUTION == "320x240") ? 8 : 7);
 
-    input wire CLOCK_50;
-    input wire [9:0] SW;
-    input wire [3:0] KEY;
-    input wire spinning;
-    input wire [5:0] winning_number;
-    output wire spin_done;
-
-    input wire [31:0] saved_name; // 4 ASCII characters
-    input wire [31:0] balance;
-    input wire result_valid, player_won, invalid_bet;
-    input wire [2:0] bet_type; // 1 = red, 2 = black, 3 = number
-    input wire [5:0] bet_number;
-    input wire [31:0] wager;
-    input wire [1:0] typing_kind; // 0 = none, 1 = bet amount, 2 = bet number, 3 = name
-    input wire [31:0] typing_amount;
-    input wire [5:0] typing_number;
-    input wire [31:0] typing_name; // 4 ASCII characters
-
-    output [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
-    output [7:0] VGA_R;
-    output [7:0] VGA_G;
-    output [7:0] VGA_B;
-    output VGA_HS;
-    output VGA_VS;
-    output VGA_BLANK_N;
-    output VGA_SYNC_N;
-    output VGA_CLK;
-
     wire Resetn = KEY[0];
 
     // ------------------------------------------------------------
     // Ball Draw and Text Drawing Alternation
     // ------------------------------------------------------------
-    wire [COLOR_DEPTH-1:0] b_color, t_color;
-    wire [nX-1:0] b_x, t_x;
-    wire [nY-1:0] b_y, t_y;
-    wire b_write, t_write;
+    wire [COLOR_DEPTH-1:0] b_color, t_color, ge_color;
+    wire [nX-1:0] b_x, t_x, ge_x;
+    wire [nY-1:0] b_y, t_y, ge_y;
+    wire b_write, t_write, ge_write;
     wire ball_idle; // Ball_draw is in DONE (not drawing)
 
     reg spin_pending, spin_running;
     reg refresh_req; // A text redraw is wanted
     reg tbusy; // Text redraw in progress
-    wire spin_go = spin_pending & ~tbusy & ~refresh_req;
+    reg ge_active; // game_end owns the screen
+    wire ge_done; // game_end finished (unused until the text overlay)
+    wire game_over = |gameWinState;
+    wire spin_go = spin_pending & ~tbusy & ~refresh_req & ~game_over;
+
+    always @(posedge CLOCK_50)
+        if (!Resetn)
+            ge_active <= 1'b0;
+        else if (game_over && !tbusy && ball_idle && !spin_running)
+            ge_active <= 1'b1;
 
     always @(posedge CLOCK_50)
         if (!Resetn) begin
@@ -170,7 +155,7 @@ module display (
     reg [19:0] tick;
     reg tgo;
     wire t_done;
-    wire can_start = ball_idle & ~spin_running;
+    wire can_start = ball_idle & ~spin_running & ~game_over;
 
     always @(posedge CLOCK_50)
         if (!Resetn) begin
@@ -209,7 +194,7 @@ module display (
         .CLOCK_50(CLOCK_50),
         .Resetn(Resetn),
         .SW(SW),
-        .KEY(KEY),
+        .KEY({KEY[3], KEY[2], KEY[1] | game_over, KEY[0]}),
         .HEX5(HEX5),
         .HEX4(HEX4),
         .HEX3(HEX3),
@@ -227,11 +212,21 @@ module display (
         .idle(ball_idle)
     );
 
-    // The arbitration above guarantees b_write and t_write are never 1 together
-    wire [COLOR_DEPTH-1:0] color = t_write ? t_color : b_color;
-    wire [nX-1:0] X = t_write ? t_x : b_x;
-    wire [nY-1:0] Y = t_write ? t_y : b_y;
-    wire write = t_write | b_write;
+    game_end GE (
+        .CLOCK_50(CLOCK_50),
+        .Resetn(Resetn),
+        .game_over(ge_active ? gameWinState : 2'b00),  
+        .VGA_X(ge_x),
+        .VGA_Y(ge_y),
+        .VGA_COLOR(ge_color),
+        .plot(ge_write),
+        .done(ge_done)
+    );
+
+    wire [COLOR_DEPTH-1:0] color = t_write ? t_color : (ge_active ? ge_color : b_color);
+    wire [nX-1:0] X = t_write ? t_x : (ge_active ? ge_x : b_x);
+    wire [nY-1:0] Y = t_write ? t_y : (ge_active ? ge_y : b_y);
+    wire write = t_write | (ge_active ? ge_write : b_write);
 
     vga_adapter VGA (
         .resetn(Resetn),

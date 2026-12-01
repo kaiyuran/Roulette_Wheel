@@ -48,7 +48,7 @@ module roulette_game_fsm (
     parameter [ 5:0] MAX_NUMBER  = 6'd36;
 
     parameter [31:0] MAX_BALANCE = 32'hFFFFFFFF;
-    parameter [31:0] WIN_BALANCE = 32'd20000;
+    parameter [31:0] WIN_BALANCE = 32'd2000;
 
     reg [1:0] state;
     reg [1:0] next_state;
@@ -270,9 +270,9 @@ module roulette_game_fsm (
 
                 GAME_OVER: begin
                     if (balance == 32'd0)
-                        gameWinState <= 2'd2;
-                    else if (balance > WIN_BALANCE)
                         gameWinState <= 2'd1;
+                    else if (balance > WIN_BALANCE)
+                        gameWinState <= 2'd2;
                     else
                         gameWinState <= 2'd0;
                 end
