@@ -1,6 +1,6 @@
 Flow report for roulette_main
-Wed Nov 25 20:44:43 2026
-Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
+Mon Nov 30 16:36:16 2026
+Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
 ---------------------
@@ -37,29 +37,29 @@ refer to the applicable agreement for further details.
 
 
 
-+-----------------------------------------------------------------------------------+
-; Flow Summary                                                                      ;
-+---------------------------------+-------------------------------------------------+
-; Flow Status                     ; Successful - Wed Nov 25 20:44:24 2026           ;
-; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
-; Revision Name                   ; roulette_main                                   ;
-; Top-level Entity Name           ; roulette_main                                   ;
-; Family                          ; Cyclone V                                       ;
-; Device                          ; 5CSEMA5F31C6                                    ;
-; Timing Models                   ; Final                                           ;
-; Logic utilization (in ALMs)     ; 8,897 / 32,070 ( 28 % )                         ;
-; Total registers                 ; 626                                             ;
-; Total pins                      ; 98 / 457 ( 21 % )                               ;
-; Total virtual pins              ; 0                                               ;
-; Total block memory bits         ; 1,879,040 / 4,065,280 ( 46 % )                  ;
-; Total DSP Blocks                ; 3 / 87 ( 3 % )                                  ;
-; Total HSSI RX PCSs              ; 0                                               ;
-; Total HSSI PMA RX Deserializers ; 0                                               ;
-; Total HSSI TX PCSs              ; 0                                               ;
-; Total HSSI PMA TX Serializers   ; 0                                               ;
-; Total PLLs                      ; 1 / 6 ( 17 % )                                  ;
-; Total DLLs                      ; 0 / 4 ( 0 % )                                   ;
-+---------------------------------+-------------------------------------------------+
++-------------------------------------------------------------------------------+
+; Flow Summary                                                                  ;
++---------------------------------+---------------------------------------------+
+; Flow Status                     ; Successful - Mon Nov 30 16:36:04 2026       ;
+; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
+; Revision Name                   ; roulette_main                               ;
+; Top-level Entity Name           ; roulette_main                               ;
+; Family                          ; Cyclone V                                   ;
+; Device                          ; 5CSEMA5F31C6                                ;
+; Timing Models                   ; Final                                       ;
+; Logic utilization (in ALMs)     ; 8,915 / 32,070 ( 28 % )                     ;
+; Total registers                 ; 628                                         ;
+; Total pins                      ; 98 / 457 ( 21 % )                           ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 1,879,040 / 4,065,280 ( 46 % )              ;
+; Total DSP Blocks                ; 3 / 87 ( 3 % )                              ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 1 / 6 ( 17 % )                              ;
+; Total DLLs                      ; 0 / 4 ( 0 % )                               ;
++---------------------------------+---------------------------------------------+
 
 
 +-----------------------------------------+
@@ -67,7 +67,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/25/2026 20:40:41 ;
+; Start date & time ; 11/30/2026 16:31:39 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; roulette_main       ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id ;
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID               ; 93181000662379.179565724108396         ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID               ; 10995770589209.179607429902512         ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --          ; --         ;
 ; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; --          ; Top        ;
@@ -95,11 +95,11 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:24     ; 1.0                     ; 5071 MB             ; 00:00:33                           ;
-; Fitter               ; 00:03:02     ; 1.3                     ; 7142 MB             ; 00:09:59                           ;
-; Assembler            ; 00:00:12     ; 1.0                     ; 4982 MB             ; 00:00:12                           ;
-; Timing Analyzer      ; 00:00:18     ; 3.2                     ; 5429 MB             ; 00:00:47                           ;
-; Total                ; 00:03:56     ; --                      ; --                  ; 00:11:31                           ;
+; Analysis & Synthesis ; 00:00:19     ; 1.0                     ; 5115 MB             ; 00:00:27                           ;
+; Fitter               ; 00:03:50     ; 1.4                     ; 8079 MB             ; 00:25:53                           ;
+; Assembler            ; 00:00:09     ; 1.0                     ; 4978 MB             ; 00:00:09                           ;
+; Timing Analyzer      ; 00:00:11     ; 5.8                     ; 5543 MB             ; 00:00:55                           ;
+; Total                ; 00:04:29     ; --                      ; --                  ; 00:27:24                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -108,10 +108,10 @@ refer to the applicable agreement for further details.
 +----------------------+------------------+------------+------------+----------------+
 ; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
 +----------------------+------------------+------------+------------+----------------+
-; Analysis & Synthesis ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
+; Analysis & Synthesis ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; Kaiyuran         ; Windows 10 ; 10.0       ; x86_64         ;
 +----------------------+------------------+------------+------------+----------------+
 
 

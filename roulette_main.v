@@ -99,6 +99,7 @@ module roulette_main (
     wire invalid_bet;
     wire result_valid;
     wire player_won;
+    wire [1:0] gameWinState; // 0 = playing, 1 = win, 2 = lose
     wire spinning;
 
     // Driven by the wheel display when its animation finishes.
@@ -131,6 +132,7 @@ module roulette_main (
         .invalid_bet(invalid_bet),
         .result_valid(result_valid),
         .player_won(player_won),
+        .gameWinState(gameWinState),
         .spinning(spinning)
     );
 
@@ -147,6 +149,9 @@ module roulette_main (
         .spinning(spinning),
         .winning_number(winning_number),
         .spin_done(spin_done),
+
+        // Game win state, 0 = playing, 1 = win, 2 = lose
+        .gameWinState(gameWinState),
 
         // Text box inputs
         .saved_name(saved_name),
