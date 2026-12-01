@@ -159,7 +159,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     object_mem U2 (address, CLOCK_50, MIF_color);
         defparam U2.n = 9;
         defparam U2.Mn = Mn;
-        defparam U2.INIT_FILE = "./MIF/roulette_320_9.mif";
+        defparam U2.INIT_FILE = "./MIF/roulette_320_9.mif";   // DESim: run_compile copies ../*.mif into sim/
 
     // Delay position and plot by one clock to line up with the ROM output
     reg [nX-1:0] x_d;
@@ -765,7 +765,7 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     parameter SPIN_TICK            = 195312;  // ~1 turn/s at the start (board)
     parameter INITIAL_ACCELERATION = 500;     // tune for the board
     parameter JERK_FACTOR          = 2;
-    parameter JERK_STEPS           = 32;      // multiply acceleration every 32 steps
+    parameter JERK_STEPS           = 128;      // multiply acceleration every 32 steps
     parameter MAX_ACCELERATION     = 50000;   // cap so it can't overflow
     reg [31:0] speed_adj;
     reg [31:0] acceleration;
@@ -795,7 +795,9 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
                     end
                 end
                 DRAW: begin
-                    stop_angle <= num_to_angle(winning_number);
+                    if ((revolution_counter < 3 && spin_counter % 3 == 0) ||
+                        revolution_counter >= 3)
+                        stop_angle <= num_to_angle(winning_number);
 
                     if (revolution_counter == 5 && angle == stop_angle) begin
                     // if (speed_adj >= STOP_FACTOR * SPIN_TICK) begin
@@ -806,9 +808,12 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
                         spin_counter <= 0;
                         
                         // ----- Acceleration logic ------
-                        speed_adj <= speed_adj + acceleration;
-                        
-                        if (revolution_counter > 4) begin
+                        if (revolution_counter < 2 && spin_counter % 2 == 0)
+                            speed_adj <= speed_adj + acceleration;
+                        else if (revolution_counter >= 2)
+                            speed_adj <= speed_adj + acceleration;
+
+                        if (revolution_counter >= 3) begin
                             if (jerk_count == JERK_STEPS - 1) begin
                                 jerk_count <= 0;
                                 if (acceleration < MAX_ACCELERATION)
