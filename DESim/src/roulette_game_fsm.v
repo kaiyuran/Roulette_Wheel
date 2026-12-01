@@ -266,7 +266,7 @@ module roulette_game_fsm (
                         if (bet_type == CMD_NUMBER) begin
                             if (number_overflow) balance <= MAX_BALANCE;
                             else
-                                balance <= balance + (wager * 32'd31); //31 because return bet amt too
+                                balance <= balance + (wager * 37'd31); //31 because return bet amt too
 
                         end else begin
                             if (colour_overflow) balance <= MAX_BALANCE;

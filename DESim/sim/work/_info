@@ -9,30 +9,52 @@ z2
 cModel Technology
 Z0 dC:/Users/chris/Documents/GitHub/Roulette_Wheel/DESim/sim
 vaddress_translator
-Z1 !s110 1795642241
+Z1 !s110 1796155659
 !i10b 1
 !s100 :00b;GAgFPoMZBeaEzFeD1
-IJGcM[z8MnH7k[zdnKVa0V0
+ITG_mW50S<0E<D?EJ3>U=g3
 Z2 VDg1SIo80bB@j0V0VzS_@n1
 R0
-Z3 w1795633033
-Z4 8../helpers.v
-Z5 F../helpers.v
+Z3 w1796097807
+Z4 8../src/helpers.v
+Z5 F../src/helpers.v
 L0 42
 Z6 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z7 !s108 1795642241.000000
-Z8 !s107 ..\resolution.v|../vga_demo.v|../top.v|../resolution.v|../object_mem.v|../helpers.v|
-Z9 !s90 ../helpers.v|../object_mem.v|../resolution.v|../top.v|../vga_demo.v|
+Z7 !s108 1796155659.000000
+Z8 !s107 ../src/vga_demo.v|../src/vga_address_translator.v|../src/text_draw.v|../src/roulette_game_fsm.v|../src/resolution.v|../src/object_mem.v|../src/lfsr_32bit.v|../src/helpers.v|../src/game_end.v|../src/bin32_to_ascii8.v|../src/ball_draw.v|
+Z9 !s90 +incdir+../src|../src/ball_draw.v|../src/bin32_to_ascii8.v|../src/game_end.v|../src/helpers.v|../src/lfsr_32bit.v|../src/object_mem.v|../src/resolution.v|../src/roulette_game_fsm.v|../src/text_draw.v|../src/vga_address_translator.v|../src/vga_demo.v|
 !i113 1
-Z10 tCvgOpt 0
+Z10 !s92 +incdir+../src
+Z11 tCvgOpt 0
+vball_draw
+R1
+!i10b 1
+!s100 FgZ6;o8I[l7aDQiY044iH2
+I@PjSf4?fj7ZTAnb]AS?_]0
+R2
+R0
+w1796155634
+8../src/ball_draw.v
+F../src/ball_draw.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
 vbin6_to_bcd
 R1
 !i10b 1
 !s100 Cl>30l]H2UeH02dg7[5:S1
-I77T;TQYKIXOQ1oAn]<c1l2
+I0b0[D`BM6^PzGNYP]HHkF0
 R2
 R0
 R3
@@ -48,11 +70,75 @@ R8
 R9
 !i113 1
 R10
+R11
+vbinary_to_ascii_decimal
+R1
+!i10b 1
+!s100 jK>[f0ai>8EgX6P6l?AGM0
+I1Y?nLJXjz1N>2h33FfCTR2
+R2
+R0
+Z12 w1796098235
+8../src/bin32_to_ascii8.v
+F../src/bin32_to_ascii8.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vdisplay_desim
+R1
+!i10b 1
+!s100 kadK712fBo03c]dS5:@9S2
+I4_DUKeN`7fa=WhXS<PRAl1
+R2
+R0
+Z13 w1796155536
+Z14 8../top.v
+Z15 F../top.v
+L0 205
+R6
+r1
+!s85 0
+31
+R7
+Z16 !s107 ../src/resolution.v|../top.v|../top-1.v|
+Z17 !s90 +incdir+../src|../top-1.v|../top.v|
+!i113 1
+R10
+R11
+vgame_end
+R1
+!i10b 1
+!s100 <5M?i:o>eW85RmJ:hUC411
+In8TFBNn7CI6]z5E_?PR9]0
+R2
+R0
+w1796155218
+8../src/game_end.v
+F../src/game_end.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
 vhex7seg
 R1
 !i10b 1
 !s100 RAeno4C_]Rz<e^XGe;U^T2
-IN^K`XjIP^Fl_PdH6mXjQj3
+IQ>LM^O1z@8cgFWi2Wj<Am0
 R2
 R0
 R3
@@ -68,16 +154,17 @@ R8
 R9
 !i113 1
 R10
-vobject_mem
+R11
+vlfsr_32bit
 R1
 !i10b 1
-!s100 @f_DG]2W8da7CHnQGf^;51
-I_0LoV8VNEG9`na@_Yf]B>3
+!s100 @D;PIoC2PfR=ClV11Mz7B1
+Ibd>OPYcZfacN?0NZ55[7P0
 R2
 R0
-R3
-8../object_mem.v
-F../object_mem.v
+R12
+8../src/lfsr_32bit.v
+F../src/lfsr_32bit.v
 L0 1
 R6
 r1
@@ -88,6 +175,49 @@ R8
 R9
 !i113 1
 R10
+R11
+vobject_mem
+R1
+!i10b 1
+!s100 @f_DG]2W8da7CHnQGf^;51
+I5FAQ@UboNo2?mAdCNI[C00
+R2
+R0
+w1796153007
+8../src/object_mem.v
+F../src/object_mem.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
+vroulette_game_fsm
+R1
+!i10b 1
+!s100 80@iKMUiHEEF`^YF@kIZz3
+ILdRRE8TN?L=Pg48Y=4gbo3
+R2
+R0
+w1796152821
+8../src/roulette_game_fsm.v
+F../src/roulette_game_fsm.v
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
 vtb
 R1
 !i10b 1
@@ -107,18 +237,18 @@ R7
 !s107 ../tb/tb.v|
 !s90 ../tb/tb.v|
 !i113 1
-R10
-vtop
+R11
+vtext_draw
 R1
 !i10b 1
-!s100 f[UVbglW?A>6WhQMLj2NB0
-I[lAoeb4XUBzON87mOBS6W1
+!s100 jmjRh9;4j1^>ieIZRIfDk3
+I^@J^nn2_MNN6d;07l:>Gn0
 R2
 R0
-w1795641916
-8../top.v
-F../top.v
-L0 3
+R3
+8../src/text_draw.v
+F../src/text_draw.v
+L0 1
 R6
 r1
 !s85 0
@@ -128,16 +258,59 @@ R8
 R9
 !i113 1
 R10
+R11
+vtop
+R1
+!i10b 1
+!s100 2X>fS`SI?HXYZL69<JHn[3
+IaiP;J<P5`7`O=_WFdQERN2
+R2
+R0
+R13
+R14
+R15
+L0 20
+R6
+r1
+!s85 0
+31
+R7
+R16
+R17
+!i113 1
+R10
+R11
+vvga_address_translator
+R1
+!i10b 1
+!s100 eL4K3WV9@Bg4BLgM`B_J=2
+ILi>iP9oP0B[^OF::2EnbS3
+R2
+R0
+w1796098236
+8../src/vga_address_translator.v
+F../src/vga_address_translator.v
+L0 4
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 1
+R10
+R11
 vvga_demo
 R1
 !i10b 1
-!s100 hfFe;oaFV96=f]D`4Ob1a0
-I@^WH6LaB_k@abGzd4oC@W2
+!s100 mTSIC_X^:IWATmbBTka933
+I3EOJ1kJXG=]>CEgMW=88g3
 R2
 R0
-w1795642037
-8../vga_demo.v
-F../vga_demo.v
+w1796155459
+8../src/vga_demo.v
+F../src/vga_demo.v
 L0 9
 R6
 r1
@@ -148,3 +321,4 @@ R8
 R9
 !i113 1
 R10
+R11

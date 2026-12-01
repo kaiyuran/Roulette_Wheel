@@ -1,20 +1,32 @@
 # vsim -pli "C:\DESim\modelsim.vpi" -Lf 220model -Lf altera_mf_ver -Lf verilog -t 1ns -c -do "run -all" tb 
-# Start time: 16:30:44 on Nov 25,2026
+# Start time: 15:07:40 on Dec 01,2026
 # Loading work.tb
 # Loading work.top
-# Loading work.vga_demo
-# Loading work.hex7seg
+# Loading work.lfsr_32bit
+# Loading work.roulette_game_fsm
+# Loading work.display_desim
+# Loading work.binary_to_ascii_decimal
 # Loading work.bin6_to_bcd
-# Loading work.address_translator
+# Loading work.text_draw
 # Loading work.object_mem
 # Loading altera_mf_ver.altsyncram
+# Loading work.ball_draw
+# Loading work.hex7seg
+# Loading work.vga_address_translator
+# Loading work.game_end
+# Loading work.address_translator
 # Loading altera_mf_ver.altsyncram_body
 # Loading altera_mf_ver.ALTERA_DEVICE_FAMILIES
 # Loading altera_mf_ver.ALTERA_MF_MEMORY_INITIALIZATION
-# ** Warning: (vsim-3017) ../top.v(22): [TFMPC] - Too few port connections. Expected 15, found 13.
-#    Time: 0 ns  Iteration: 0  Instance: /tb/DUT/U1 File: ../vga_demo.v
-# ** Warning: (vsim-3722) ../top.v(22): [TFMPC] - Missing connection for port 'stop_number'.
-# ** Warning: (vsim-3722) ../top.v(22): [TFMPC] - Missing connection for port 'land_number'.
+# ** Warning: (vsim-3017) ../tb/tb.v(46): [TFMPC] - Too few port connections. Expected 14, found 13.
+#    Time: 0 ns  Iteration: 0  Instance: /tb/DUT File: ../top.v
+# ** Warning: (vsim-3722) ../tb/tb.v(46): [TFMPC] - Missing connection for port 'LEDR'.
+# ** Warning: (vsim-3015) ../top.v(439): [PCDPC] - Port size (10) does not match connection size (9) for port 'VGA_X'. The port definition is at: ../src/game_end.v(5).
+#    Time: 0 ns  Iteration: 0  Instance: /tb/DUT/DISPLAY/GE File: ../src/game_end.v
+# ** Warning: (vsim-3015) ../top.v(439): [PCDPC] - Port size (9) does not match connection size (8) for port 'VGA_Y'. The port definition is at: ../src/game_end.v(6).
+#    Time: 0 ns  Iteration: 0  Instance: /tb/DUT/DISPLAY/GE File: ../src/game_end.v
+# ** Warning: (vsim-3015) ../top.v(439): [PCDPC] - Port size (24) does not match connection size (9) for port 'VGA_COLOR'. The port definition is at: ../src/game_end.v(7).
+#    Time: 0 ns  Iteration: 0  Instance: /tb/DUT/DISPLAY/GE File: ../src/game_end.v
 # Loading C:\DESim\modelsim.vpi
 # run -all
 # Time scaling: 0.0001 sim seconds per real-time second

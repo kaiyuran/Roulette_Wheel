@@ -5,4 +5,5 @@ if exist work rmdir /S /Q work
 
 vlib work
 vlog ../tb/*.v
-vlog ../*.v 
+vlog +incdir+../src ../src/*.v
+vlog +incdir+../src ../*.v
