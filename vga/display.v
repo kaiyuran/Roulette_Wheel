@@ -75,10 +75,10 @@ module display (
     // ------------------------------------------------------------
     // Ball Draw and Text Drawing Alternation
     // ------------------------------------------------------------
-    wire [COLOR_DEPTH-1:0] b_color, t_color;
+    wire [COLOR_DEPTH-1:0] b_color, t_color, ge_color;
     wire [nX-1:0] b_x, t_x;
     wire [nY-1:0] b_y, t_y;
-    wire b_write, t_write;
+    wire b_write, t_write, ge_write;
     wire ball_idle; // Ball_draw is in DONE (not drawing)
 
     reg spin_pending, spin_running;
@@ -225,6 +225,15 @@ module display (
         .winning_number(winning_number),
         .spin_done(spin_done),
         .idle(ball_idle)
+    );
+
+    game_end GE (
+        .CLOCK_50(CLOCK_50),
+        .Resetn(Resetn),
+        .VGA_X(VGA_X),
+        .VGA_Y(VGA_Y),
+        .VGA_COLOR(ge_color),
+        .plot(ge_write)
     );
 
     // The arbitration above guarantees b_write and t_write are never 1 together
