@@ -140,8 +140,8 @@ module roulette_main (
         .winning_number(winning_number),
         .spin_done(spin_done),
 
-        // Uncomment after display.v declares input wire [1:0] gameWinState:
-        // .gameWinState(gameWinState),
+        // Game win state, 0 = playing, 1 = win, 2 = lose
+        .gameWinState(gameWinState),
 
         // Text box inputs
         .saved_name(saved_name),
