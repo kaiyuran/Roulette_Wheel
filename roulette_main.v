@@ -45,7 +45,7 @@ module roulette_main (
     reg [4:0] reset_counter = 5'd0;
     wire initial_reset = reset_counter[4] & reset_counter[3] & reset_counter[2] 
                          & reset_counter[1] & reset_counter[0];
-    wire reset = KEY[0] & initial_reset;
+    wire reset = ~KEY[0] | ~initial_reset;
 
     always @(posedge CLOCK_50) begin
         if (!initial_reset) begin
@@ -99,7 +99,7 @@ module roulette_main (
     wire invalid_bet;
     wire result_valid;
     wire player_won;
-    wire [1:0] gameWinState; // 0 = playing, 1 = win, 2 = lose
+    wire [1:0] gameWinState; // 0 = playing, 1 = lose, 2 = win
     wire spinning;
 
     // Driven by the wheel display when its animation finishes.
@@ -111,7 +111,7 @@ module roulette_main (
         .reset(reset),
         .SW(SW),
 
-        .command_valid(command_valid),
+        .command_valid(command_valid & (gameWinState == 2'b00)),
         .command_type(command_type),
         .bet_amount(bet_amount),
         .player_name(player_name),
