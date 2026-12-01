@@ -1,0 +1,454 @@
+// Copyright (c) 2020 FPGAcademy
+// Please see license at https://github.com/fpgacademy/DESim
+
+`timescale 1ns / 1ns
+`default_nettype none
+
+`include "resolution.v"
+
+// Displays some rainbow colors one at a time starting from red. Color (24-bit) RGB components
+// are shown on the HEX displays. After displaying all colors once, then displays a full 
+// rainbow, which is read from a memory.
+// To use, first press KEY[0] to reset.
+module vga_demo (CLOCK_50, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, VGA_X, VGA_Y, VGA_COLOR, plot);
+
+    parameter nX = `ifdef VGA_640_480 10 `elsif VGA_320_240 9 `else 8 `endif ; // VGA x bitwidth
+    parameter nY = nX - 1;
+
+    // Number of columns and rows in the video memory
+    parameter COLS = `ifdef VGA_640_480 640 `elsif VGA_320_240 320 `else 160 `endif ;
+    parameter ROWS = `ifdef VGA_640_480 480 `elsif VGA_320_240 240 `else 120 `endif ;
+    // Number of address bits on the video memory
+    parameter Mn =   `ifdef VGA_640_480 19  `elsif VGA_320_240 17  `else 15  `endif ;
+
+    parameter STEP = 24'h000011 ;
+
+    input wire CLOCK_50;            // DE-series board 50 MHz Clock
+    input wire [3:0] KEY;           // push buttons
+    output wire [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;   // 7-segment displays
+    output wire [nX-1:0] VGA_X;     // VGA column
+    output wire [nY-1:0] VGA_Y;     // VGA row
+    output wire [23:0] VGA_COLOR;   // VGA pixel colour (24-bit color)
+    output wire plot;               // Pixel is drawn plot = 1
+
+    wire Resetn;                    // active-low reset
+    assign Resetn = KEY[0];
+    assign plot = 1'b1;
+
+    reg [nX-1:0] x_add;     // used when displaying MIF from memory
+    reg [nY-1:0] y_add;     // used when displaying MIF from memory
+    wire [Mn-1:0] address;  // used when displaying MIF from memory
+    wire [8:0] MIF_color;  // used when displaying MIF from memory
+
+    always @(posedge CLOCK_50)
+        if(Resetn == 0) begin       // wait until all colors have been drawn once
+            x_add <= 'b0;
+            y_add <= 'b0;
+        end
+        else begin                  // generate all VGA (x,y) addresses
+            if (x_add < COLS)
+                x_add <= x_add + 'b1;
+            else
+            if (y_add < ROWS) begin
+                y_add <= y_add + 'b1;
+                x_add <= 'b0;
+            end
+        end
+    
+    assign HEX0 = 7'b1111111;
+    assign HEX1 = 7'b1111111;
+    assign HEX2 = 7'b1111111;
+    assign HEX3 = 7'b1111111;
+    assign HEX4 = 7'b1111111;
+    assign HEX5 = 7'b1111111;
+
+    // ------------------------------------------------------
+    // BALL LOGIC
+    // ------------------------------------------------------
+    localparam BALL_X = 160;
+    localparam BALL_Y = 120;
+    localparam signed [3:0] R_ball = 3; // radius -> box is (2R+1) x (2R+1) = 7x7
+    localparam [23:0] BALL_COLOR = 24'hFFFFF0;
+
+    localparam BG = 2'd0, BALL = 2'd1, DONE = 2'd2;
+    reg [1:0] state;
+
+    reg [2:0] bx, by; // ball box counters
+
+    always @(posedge CLOCK_50) begin
+        if (Resetn == 0) begin
+            state <= BG;
+            x_add <= 'b0;
+            y_add <= 'b0;
+            bx <= 3'd0;
+            by <= 3'd0;
+        end
+        else
+            case (state)
+                BG: begin
+                    if (x_add == COLS-1) begin
+                        x_add <= 'b0;
+                        if (y_add == ROWS-1)
+                            state <= BALL;
+                        else
+                            y_add <= y_add + 1'b1;
+                    end
+                    else
+                        x_add <= x_add + 1'b1;
+                end
+
+                BALL: begin
+                    if (bx == 2*R_ball) begin
+                        bx <= 3'd0;
+                        if (by == 2*R_ball)
+                            state <= DONE;
+                        else
+                            by <= by + 1'b1;
+                    end
+                    else
+                        bx <= bx + 1'b1;
+                end
+
+                default: state <= DONE;
+            endcase
+    end
+
+    // translate (x,y) to a memory address
+    address_translator U1 (x_add, y_add, address);
+        defparam U1.nX = nX;
+        defparam U1.nY = nY;
+        defparam U1.Mn = Mn;
+
+    // instantiate the video memory
+    object_mem U2 (address, CLOCK_50, MIF_color);
+        defparam U2.n = 9;
+        defparam U2.Mn = Mn;
+        defparam U2.INIT_FILE = "roulette_320_9.mif";
+    
+    wire [23:0] bg_color = {{MIF_color[8:6], MIF_color[8:6], MIF_color[8:7]}, // R
+                            {MIF_color[5:3], MIF_color[5:3], MIF_color[5:4]}, // G
+                            {MIF_color[2:0], MIF_color[2:0], MIF_color[2:0]} // B
+                            };
+
+    wire [nX-1:0] ball_x = BALL_X - R_ball + bx;
+    wire [nY-1:0] ball_y = BALL_Y - R_ball + by;
+
+    wire signed [3:0] dx = $signed({1'b0, bx}) - R_ball;
+    wire signed [3:0] dy = $signed({1'b0, by}) - R_ball;
+    wire [5:0] d2 = dx*dx + dy*dy;
+    wire inside = (d2 <= R_ball*R_ball);
+
+    // ------------------------------------------------------
+    // END OF BALL LOGIC
+
+    // display either individual colors, or the MIF rainbow of colors. The MIF has 12-bit
+    // colors, so these are converted to 24-bit colors
+    // Depending on the state, the VGA colour output will either be from the background
+    // stored in memory or from the ball
+    assign VGA_X = (state == BG) ? x_add : ball_x;
+    assign VGA_Y = (state == BG) ? y_add : ball_y;
+    assign VGA_COLOR = (state == BG) ? {{MIF_color[8:6], MIF_color[8:6], MIF_color[8:7]},   // R
+                        {MIF_color[5:3], MIF_color[5:3], MIF_color[5:4]},   // G
+                        {MIF_color[2:0], MIF_color[2:0], MIF_color[2:1]}}  // B
+                        : BALL_COLOR;
+    assign plot = (state == BG) | ((state == BALL) & inside);
+
+    // ------------------------------------------------------
+    // BALL ANIMATION LOGIC
+    // ------------------------------------------------------
+    
+    reg [1:0] ani_state;
+    reg [1:0] game_state;
+    reg [7:0] angle;
+
+    function signed [9:0] sin_lut;
+        input [5:0] i;
+        case (i)
+            10'd0: sin_lut = 10'sd0;
+            10'd1: sin_lut = 10'sd6;
+            10'd2: sin_lut = 10'sd13;
+            10'd3: sin_lut = 10'sd19;
+            10'd4: sin_lut = 10'sd25;
+            10'd5: sin_lut = 10'sd31;
+            10'd6: sin_lut = 10'sd38;
+            10'd7: sin_lut = 10'sd44;
+            10'd8: sin_lut = 10'sd50;
+            10'd9: sin_lut = 10'sd56;
+            10'd10: sin_lut = 10'sd62;
+            10'd11: sin_lut = 10'sd68;
+            10'd12: sin_lut = 10'sd74;
+            10'd13: sin_lut = 10'sd80;
+            10'd14: sin_lut = 10'sd86;
+            10'd15: sin_lut = 10'sd92;
+            10'd16: sin_lut = 10'sd98;
+            10'd17: sin_lut = 10'sd104;
+            10'd18: sin_lut = 10'sd109;
+            10'd19: sin_lut = 10'sd115;
+            10'd20: sin_lut = 10'sd121;
+            10'd21: sin_lut = 10'sd126;
+            10'd22: sin_lut = 10'sd132;
+            10'd23: sin_lut = 10'sd137;
+            10'd24: sin_lut = 10'sd142;
+            10'd25: sin_lut = 10'sd147;
+            10'd26: sin_lut = 10'sd152;
+            10'd27: sin_lut = 10'sd157;
+            10'd28: sin_lut = 10'sd162;
+            10'd29: sin_lut = 10'sd167;
+            10'd30: sin_lut = 10'sd172;
+            10'd31: sin_lut = 10'sd177;
+            10'd32: sin_lut = 10'sd181;
+            10'd33: sin_lut = 10'sd185;
+            10'd34: sin_lut = 10'sd190;
+            10'd35: sin_lut = 10'sd194;
+            10'd36: sin_lut = 10'sd198;
+            10'd37: sin_lut = 10'sd202;
+            10'd38: sin_lut = 10'sd206;
+            10'd39: sin_lut = 10'sd209;
+            10'd40: sin_lut = 10'sd213;
+            10'd41: sin_lut = 10'sd216;
+            10'd42: sin_lut = 10'sd220;
+            10'd43: sin_lut = 10'sd223;
+            10'd44: sin_lut = 10'sd226;
+            10'd45: sin_lut = 10'sd229;
+            10'd46: sin_lut = 10'sd231;
+            10'd47: sin_lut = 10'sd234;
+            10'd48: sin_lut = 10'sd237;
+            10'd49: sin_lut = 10'sd239;
+            10'd50: sin_lut = 10'sd241;
+            10'd51: sin_lut = 10'sd243;
+            10'd52: sin_lut = 10'sd245;
+            10'd53: sin_lut = 10'sd247;
+            10'd54: sin_lut = 10'sd248;
+            10'd55: sin_lut = 10'sd250;
+            10'd56: sin_lut = 10'sd251;
+            10'd57: sin_lut = 10'sd252;
+            10'd58: sin_lut = 10'sd253;
+            10'd59: sin_lut = 10'sd254;
+            10'd60: sin_lut = 10'sd255;
+            10'd61: sin_lut = 10'sd255;
+            10'd62: sin_lut = 10'sd256;
+            10'd63: sin_lut = 10'sd256;
+            10'd64: sin_lut = 10'sd256;
+            10'd65: sin_lut = 10'sd256;
+            10'd66: sin_lut = 10'sd256;
+            10'd67: sin_lut = 10'sd255;
+            10'd68: sin_lut = 10'sd255;
+            10'd69: sin_lut = 10'sd254;
+            10'd70: sin_lut = 10'sd253;
+            10'd71: sin_lut = 10'sd252;
+            10'd72: sin_lut = 10'sd251;
+            10'd73: sin_lut = 10'sd250;
+            10'd74: sin_lut = 10'sd248;
+            10'd75: sin_lut = 10'sd247;
+            10'd76: sin_lut = 10'sd245;
+            10'd77: sin_lut = 10'sd243;
+            10'd78: sin_lut = 10'sd241;
+            10'd79: sin_lut = 10'sd239;
+            10'd80: sin_lut = 10'sd237;
+            10'd81: sin_lut = 10'sd234;
+            10'd82: sin_lut = 10'sd231;
+            10'd83: sin_lut = 10'sd229;
+            10'd84: sin_lut = 10'sd226;
+            10'd85: sin_lut = 10'sd223;
+            10'd86: sin_lut = 10'sd220;
+            10'd87: sin_lut = 10'sd216;
+            10'd88: sin_lut = 10'sd213;
+            10'd89: sin_lut = 10'sd209;
+            10'd90: sin_lut = 10'sd206;
+            10'd91: sin_lut = 10'sd202;
+            10'd92: sin_lut = 10'sd198;
+            10'd93: sin_lut = 10'sd194;
+            10'd94: sin_lut = 10'sd190;
+            10'd95: sin_lut = 10'sd185;
+            10'd96: sin_lut = 10'sd181;
+            10'd97: sin_lut = 10'sd177;
+            10'd98: sin_lut = 10'sd172;
+            10'd99: sin_lut = 10'sd167;
+            10'd100: sin_lut = 10'sd162;
+            10'd101: sin_lut = 10'sd157;
+            10'd102: sin_lut = 10'sd152;
+            10'd103: sin_lut = 10'sd147;
+            10'd104: sin_lut = 10'sd142;
+            10'd105: sin_lut = 10'sd137;
+            10'd106: sin_lut = 10'sd132;
+            10'd107: sin_lut = 10'sd126;
+            10'd108: sin_lut = 10'sd121;
+            10'd109: sin_lut = 10'sd115;
+            10'd110: sin_lut = 10'sd109;
+            10'd111: sin_lut = 10'sd104;
+            10'd112: sin_lut = 10'sd98;
+            10'd113: sin_lut = 10'sd92;
+            10'd114: sin_lut = 10'sd86;
+            10'd115: sin_lut = 10'sd80;
+            10'd116: sin_lut = 10'sd74;
+            10'd117: sin_lut = 10'sd68;
+            10'd118: sin_lut = 10'sd62;
+            10'd119: sin_lut = 10'sd56;
+            10'd120: sin_lut = 10'sd50;
+            10'd121: sin_lut = 10'sd44;
+            10'd122: sin_lut = 10'sd38;
+            10'd123: sin_lut = 10'sd31;
+            10'd124: sin_lut = 10'sd25;
+            10'd125: sin_lut = 10'sd19;
+            10'd126: sin_lut = 10'sd13;
+            10'd127: sin_lut = 10'sd6;
+            10'd128: sin_lut = 10'sd0;
+            10'd129: sin_lut = -10'sd6;
+            10'd130: sin_lut = -10'sd13;
+            10'd131: sin_lut = -10'sd19;
+            10'd132: sin_lut = -10'sd25;
+            10'd133: sin_lut = -10'sd31;
+            10'd134: sin_lut = -10'sd38;
+            10'd135: sin_lut = -10'sd44;
+            10'd136: sin_lut = -10'sd50;
+            10'd137: sin_lut = -10'sd56;
+            10'd138: sin_lut = -10'sd62;
+            10'd139: sin_lut = -10'sd68;
+            10'd140: sin_lut = -10'sd74;
+            10'd141: sin_lut = -10'sd80;
+            10'd142: sin_lut = -10'sd86;
+            10'd143: sin_lut = -10'sd92;
+            10'd144: sin_lut = -10'sd98;
+            10'd145: sin_lut = -10'sd104;
+            10'd146: sin_lut = -10'sd109;
+            10'd147: sin_lut = -10'sd115;
+            10'd148: sin_lut = -10'sd121;
+            10'd149: sin_lut = -10'sd126;
+            10'd150: sin_lut = -10'sd132;
+            10'd151: sin_lut = -10'sd137;
+            10'd152: sin_lut = -10'sd142;
+            10'd153: sin_lut = -10'sd147;
+            10'd154: sin_lut = -10'sd152;
+            10'd155: sin_lut = -10'sd157;
+            10'd156: sin_lut = -10'sd162;
+            10'd157: sin_lut = -10'sd167;
+            10'd158: sin_lut = -10'sd172;
+            10'd159: sin_lut = -10'sd177;
+            10'd160: sin_lut = -10'sd181;
+            10'd161: sin_lut = -10'sd185;
+            10'd162: sin_lut = -10'sd190;
+            10'd163: sin_lut = -10'sd194;
+            10'd164: sin_lut = -10'sd198;
+            10'd165: sin_lut = -10'sd202;
+            10'd166: sin_lut = -10'sd206;
+            10'd167: sin_lut = -10'sd209;
+            10'd168: sin_lut = -10'sd213;
+            10'd169: sin_lut = -10'sd216;
+            10'd170: sin_lut = -10'sd220;
+            10'd171: sin_lut = -10'sd223;
+            10'd172: sin_lut = -10'sd226;
+            10'd173: sin_lut = -10'sd229;
+            10'd174: sin_lut = -10'sd231;
+            10'd175: sin_lut = -10'sd234;
+            10'd176: sin_lut = -10'sd237;
+            10'd177: sin_lut = -10'sd239;
+            10'd178: sin_lut = -10'sd241;
+            10'd179: sin_lut = -10'sd243;
+            10'd180: sin_lut = -10'sd245;
+            10'd181: sin_lut = -10'sd247;
+            10'd182: sin_lut = -10'sd248;
+            10'd183: sin_lut = -10'sd250;
+            10'd184: sin_lut = -10'sd251;
+            10'd185: sin_lut = -10'sd252;
+            10'd186: sin_lut = -10'sd253;
+            10'd187: sin_lut = -10'sd254;
+            10'd188: sin_lut = -10'sd255;
+            10'd189: sin_lut = -10'sd255;
+            10'd190: sin_lut = -10'sd256;
+            10'd191: sin_lut = -10'sd256;
+            10'd192: sin_lut = -10'sd256;
+            10'd193: sin_lut = -10'sd256;
+            10'd194: sin_lut = -10'sd256;
+            10'd195: sin_lut = -10'sd255;
+            10'd196: sin_lut = -10'sd255;
+            10'd197: sin_lut = -10'sd254;
+            10'd198: sin_lut = -10'sd253;
+            10'd199: sin_lut = -10'sd252;
+            10'd200: sin_lut = -10'sd251;
+            10'd201: sin_lut = -10'sd250;
+            10'd202: sin_lut = -10'sd248;
+            10'd203: sin_lut = -10'sd247;
+            10'd204: sin_lut = -10'sd245;
+            10'd205: sin_lut = -10'sd243;
+            10'd206: sin_lut = -10'sd241;
+            10'd207: sin_lut = -10'sd239;
+            10'd208: sin_lut = -10'sd237;
+            10'd209: sin_lut = -10'sd234;
+            10'd210: sin_lut = -10'sd231;
+            10'd211: sin_lut = -10'sd229;
+            10'd212: sin_lut = -10'sd226;
+            10'd213: sin_lut = -10'sd223;
+            10'd214: sin_lut = -10'sd220;
+            10'd215: sin_lut = -10'sd216;
+            10'd216: sin_lut = -10'sd213;
+            10'd217: sin_lut = -10'sd209;
+            10'd218: sin_lut = -10'sd206;
+            10'd219: sin_lut = -10'sd202;
+            10'd220: sin_lut = -10'sd198;
+            10'd221: sin_lut = -10'sd194;
+            10'd222: sin_lut = -10'sd190;
+            10'd223: sin_lut = -10'sd185;
+            10'd224: sin_lut = -10'sd181;
+            10'd225: sin_lut = -10'sd177;
+            10'd226: sin_lut = -10'sd172;
+            10'd227: sin_lut = -10'sd167;
+            10'd228: sin_lut = -10'sd162;
+            10'd229: sin_lut = -10'sd157;
+            10'd230: sin_lut = -10'sd152;
+            10'd231: sin_lut = -10'sd147;
+            10'd232: sin_lut = -10'sd142;
+            10'd233: sin_lut = -10'sd137;
+            10'd234: sin_lut = -10'sd132;
+            10'd235: sin_lut = -10'sd126;
+            10'd236: sin_lut = -10'sd121;
+            10'd237: sin_lut = -10'sd115;
+            10'd238: sin_lut = -10'sd109;
+            10'd239: sin_lut = -10'sd104;
+            10'd240: sin_lut = -10'sd98;
+            10'd241: sin_lut = -10'sd92;
+            10'd242: sin_lut = -10'sd86;
+            10'd243: sin_lut = -10'sd80;
+            10'd244: sin_lut = -10'sd74;
+            10'd245: sin_lut = -10'sd68;
+            10'd246: sin_lut = -10'sd62;
+            10'd247: sin_lut = -10'sd56;
+            10'd248: sin_lut = -10'sd50;
+            10'd249: sin_lut = -10'sd44;
+            10'd250: sin_lut = -10'sd38;
+            10'd251: sin_lut = -10'sd31;
+            10'd252: sin_lut = -10'sd25;
+            10'd253: sin_lut = -10'sd19;
+            10'd254: sin_lut = -10'sd13;
+            10'd255: sin_lut = -10'sd6;
+        endcase
+    endfunction
+
+    wire [5:0] angle_cos = angle + 10'd256;      // Add 90-degrees to get cos
+    wire signed [9:0] s = sin_lut(angle);        // sin * 256
+    wire signed [9:0] c = sin_lut(angle_cos);    // cos * 256
+
+    localparam IDLE = 2'd0, MOVE = 2'd1, DRAW = 2'd2;
+    localparam SPINNING = 2'd1; // IDLE = 2'd0
+
+    always @(posedge CLOCK_50) begin
+        if (Resetn == 0) begin
+            ani_state <= IDLE;
+        end
+        else
+            case (ani_state)
+                IDLE:
+                    if (state == BALL)
+                        ani_state <= DRAW;
+                    else if (game_state == SPINNING)
+                        ani_state <= MOVE;
+                MOVE: ; // TODO: ball movement logic
+                DRAW:
+                    if (game_state == IDLE)
+                        ani_state <= IDLE;
+
+                default: ani_state <= IDLE;
+            endcase
+    end
+    // ----------------------------------------------
+
+endmodule
