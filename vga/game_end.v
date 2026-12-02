@@ -28,6 +28,7 @@ module game_end (
     reg drawing = 1'b0;
     reg finished = 1'b0;
     reg [1:0] screen = IDLE;
+    reg [29:0] delay = 30'b0;
 
     always @(posedge CLOCK_50) begin
         case (game_over)
@@ -37,10 +38,13 @@ module game_end (
                 drawing <= 1'b0;
                 finished <= 1'b0;
                 screen <= IDLE;
+                delay <= 30'b0;
             end
 
             default: begin
-                if (!drawing && !finished)
+                if (delay != 30'd149999999)
+                    delay <= delay + 1;
+                else if (!drawing && !finished)
                     drawing <= 1'b1;
                 else if (drawing) begin
                     if (x == COLS-1) begin

@@ -6,7 +6,7 @@ JedecChain;
 	P ActionCode(Ign)
 		Device PartName(SOCVHPS) MfrSpec(OpMask(0));
 	P ActionCode(Cfg)
-		Device PartName(5CSEMA5F31) Path("C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/output_files/") File("roulette_main.sof") MfrSpec(OpMask(1));
+		Device PartName(5CSEMA5F31) Path("C:/Users/chris/Documents/GitHub/Roulette_Wheel/Quartus/output_files/") File("roulette_main.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 
