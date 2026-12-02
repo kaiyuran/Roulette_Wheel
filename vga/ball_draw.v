@@ -1,4 +1,4 @@
-module ball_draw (CLOCK_50, Resetn, SW, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, 
+module ball_draw (CLOCK_50, Resetn, KEY, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, 
 VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     parameter nX = 9; // VGA x bitwidth
     parameter nY = nX - 1;
@@ -10,7 +10,6 @@ VGA_X, VGA_Y, VGA_COLOR, plot, start_spin, winning_number, spin_done, idle);
     parameter Mn = 17;
 
     input wire CLOCK_50;            // DE-series board 50 MHz Clock
-    input wire [9:0] SW;
     input wire [3:0] KEY;
     input wire Resetn;
     input wire [5:0] winning_number;

@@ -1,5 +1,5 @@
 Analysis & Synthesis report for roulette_main
-Tue Dec 01 19:25:41 2026
+Tue Dec 01 22:27:24 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -134,11 +134,10 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 126. Port Connectivity Checks: "display:DISPLAY|binary_to_ascii_decimal:WAG"
 127. Port Connectivity Checks: "display:DISPLAY|binary_to_ascii_decimal:BAL"
 128. Port Connectivity Checks: "keyboard:keys|PS2_Controller:PS2"
-129. Port Connectivity Checks: "keyboard:keys"
-130. Post-Synthesis Netlist Statistics for Top Partition
-131. Elapsed Time Per Partition
-132. Analysis & Synthesis Messages
-133. Analysis & Synthesis Suppressed Messages
+129. Post-Synthesis Netlist Statistics for Top Partition
+130. Elapsed Time Per Partition
+131. Analysis & Synthesis Messages
+132. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -164,7 +163,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                  ;
 +---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Tue Dec 01 19:25:41 2026       ;
+; Analysis & Synthesis Status     ; Successful - Tue Dec 01 22:27:24 2026       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; roulette_main                               ;
 ; Top-level Entity Name           ; roulette_main                               ;
@@ -291,7 +290,8 @@ refer to the applicable agreement for further details.
 ;     Processor 6            ;   0.1%      ;
 ;     Processor 7            ;   0.1%      ;
 ;     Processor 8            ;   0.1%      ;
-;     Processors 9-16        ;   0.0%      ;
+;     Processor 9            ;   0.1%      ;
+;     Processors 10-16       ;   0.1%      ;
 +----------------------------+-------------+
 
 
@@ -333,14 +333,14 @@ refer to the applicable agreement for further details.
 ; db/altsyncram_1tg1.tdf                  ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_1tg1.tdf       ;         ;
 ; mif/font_12x16.mif                      ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/mif/font_12x16.mif           ;         ;
 ; db/altsyncram_fdh1.tdf                  ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_fdh1.tdf       ;         ;
-; mif/roulette_320_9.mif                  ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/mif/roulette_320_9.mif       ;         ;
+; ./MIF/roulette_320_9.mif                ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/roulette_320_9.mif       ;         ;
 ; db/decode_m2a.tdf                       ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/decode_m2a.tdf            ;         ;
 ; db/mux_ehb.tdf                          ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/mux_ehb.tdf               ;         ;
 ; db/altsyncram_teh1.tdf                  ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_teh1.tdf       ;         ;
-; ./MIF/game_lose_320_4.mif               ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/game_lose_320_4.mif      ;         ;
+; mif/game_lose_320_4.mif                 ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/mif/game_lose_320_4.mif      ;         ;
 ; db/mux_9hb.tdf                          ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/mux_9hb.tdf               ;         ;
 ; db/altsyncram_obh1.tdf                  ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_obh1.tdf       ;         ;
-; ./MIF/game_win_320_4.mif                ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/game_win_320_4.mif       ;         ;
+; mif/game_win_320_4.mif                  ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/mif/game_win_320_4.mif       ;         ;
 ; db/altsyncram_3en1.tdf                  ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_3en1.tdf       ;         ;
 ; db/decode_nma.tdf                       ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/decode_nma.tdf            ;         ;
 ; db/decode_g2a.tdf                       ; yes             ; Auto-Generated Megafunction            ; C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/decode_g2a.tdf            ;         ;
@@ -3800,15 +3800,6 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "keyboard:keys"                                                                                    ;
-+--------------------+--------+----------+-------------------------------------------------------------------------------------+
-; Port               ; Type   ; Severity ; Details                                                                             ;
-+--------------------+--------+----------+-------------------------------------------------------------------------------------+
-; typing_name_length ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+--------------------+--------+----------+-------------------------------------------------------------------------------------+
-
-
 +-----------------------------------------------------+
 ; Post-Synthesis Netlist Statistics for Top Partition ;
 +-----------------------+-----------------------------+
@@ -3864,7 +3855,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:14     ;
+; Top            ; 00:00:12     ;
 +----------------+--------------+
 
 
@@ -3874,7 +3865,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Tue Dec 01 19:25:13 2026
+    Info: Processing started: Tue Dec 01 22:27:00 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off roulette_main -c roulette_main
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 16 of the 24 processors detected
@@ -3889,7 +3880,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
     Info (12023): Found entity 1: roulette_game_fsm File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_game_fsm.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /users/kaiyu/documents/github/roulette_wheel/roulette_main.v
     Info (12023): Found entity 1: roulette_main File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 1
-Warning (10463): Verilog HDL Declaration warning at ball_draw.v(148): "inside" is SystemVerilog-2005 keyword File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 148
+Warning (10463): Verilog HDL Declaration warning at ball_draw.v(147): "inside" is SystemVerilog-2005 keyword File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 147
 Info (12021): Found 1 design units, including 1 entities, in source file /users/kaiyu/documents/github/roulette_wheel/vga/ball_draw.v
     Info (12023): Found entity 1: ball_draw File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /users/kaiyu/documents/github/roulette_wheel/vga/display.v
@@ -3921,34 +3912,34 @@ Info (12021): Found 1 design units, including 1 entities, in source file /users/
     Info (12023): Found entity 1: Key_To_Digit File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Key_To_Digit.v Line: 2
 Info (12021): Found 5 design units, including 5 entities, in source file /users/kaiyu/documents/github/roulette_wheel/keyboard/keyboard.v
     Info (12023): Found entity 1: keyboard File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 2
-    Info (12023): Found entity 2: digit_decoder File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 256
-    Info (12023): Found entity 3: hex_to_7seg File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 279
-    Info (12023): Found entity 4: ALL_Key_To_ASCII File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 311
-    Info (12023): Found entity 5: displayAscii File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 411
+    Info (12023): Found entity 2: digit_decoder File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 147
+    Info (12023): Found entity 3: hex_to_7seg File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 170
+    Info (12023): Found entity 4: ALL_Key_To_ASCII File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 202
+    Info (12023): Found entity 5: displayAscii File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 302
 Info (12021): Found 1 design units, including 1 entities, in source file /users/kaiyu/documents/github/roulette_wheel/keyboard/keyboard_command_fsm.v
     Info (12023): Found entity 1: Keyboard_Command_FSM File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 14
 Info (12021): Found 1 design units, including 1 entities, in source file /users/kaiyu/documents/github/roulette_wheel/keyboard/ps2_controller.v
     Info (12023): Found entity 1: PS2_Controller File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/PS2_Controller.v Line: 9
 Info (12127): Elaborating entity "roulette_main" for the top level hierarchy
-Warning (10230): Verilog HDL assignment warning at roulette_main.v(52): truncated value with size 32 to match size of target (5) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 52
-Info (12128): Elaborating entity "keyboard" for hierarchy "keyboard:keys" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 79
-Info (12128): Elaborating entity "Keyboard_Command_FSM" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 159
-Warning (10230): Verilog HDL assignment warning at Keyboard_Command_FSM.v(213): truncated value with size 32 to match size of target (6) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 213
-Info (12128): Elaborating entity "Key_To_ASCII" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Key_To_ASCII:ASCII_Decoder" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 78
-Info (12128): Elaborating entity "Key_To_Digit" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Key_To_Digit:Digit_Decoder" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 84
-Info (12128): Elaborating entity "PS2_Controller" for hierarchy "keyboard:keys|PS2_Controller:PS2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 249
+Warning (10230): Verilog HDL assignment warning at roulette_main.v(51): truncated value with size 32 to match size of target (5) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 51
+Info (12128): Elaborating entity "keyboard" for hierarchy "keyboard:keys" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 76
+Info (12128): Elaborating entity "Keyboard_Command_FSM" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 101
+Warning (10230): Verilog HDL assignment warning at Keyboard_Command_FSM.v(211): truncated value with size 32 to match size of target (6) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 211
+Info (12128): Elaborating entity "Key_To_ASCII" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Key_To_ASCII:ASCII_Decoder" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 76
+Info (12128): Elaborating entity "Key_To_Digit" for hierarchy "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Key_To_Digit:Digit_Decoder" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 82
+Info (12128): Elaborating entity "PS2_Controller" for hierarchy "keyboard:keys|PS2_Controller:PS2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/keyboard.v Line: 140
 Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "keyboard:keys|PS2_Controller:PS2|Altera_UP_PS2_Data_In:PS2_Data_In" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/PS2_Controller.v Line: 246
 Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "keyboard:keys|PS2_Controller:PS2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/PS2_Controller.v Line: 266
-Info (12128): Elaborating entity "lfsr_32bit" for hierarchy "lfsr_32bit:rng" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 88
-Info (12128): Elaborating entity "roulette_game_fsm" for hierarchy "roulette_game_fsm:game" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 137
-Info (12128): Elaborating entity "display" for hierarchy "display:DISPLAY" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 184
-Warning (10230): Verilog HDL assignment warning at display.v(174): truncated value with size 32 to match size of target (3) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 174
-Info (12128): Elaborating entity "binary_to_ascii_decimal" for hierarchy "display:DISPLAY|binary_to_ascii_decimal:BAL" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 103
+Info (12128): Elaborating entity "lfsr_32bit" for hierarchy "lfsr_32bit:rng" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 85
+Info (12128): Elaborating entity "roulette_game_fsm" for hierarchy "roulette_game_fsm:game" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 134
+Info (12128): Elaborating entity "display" for hierarchy "display:DISPLAY" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_main.v Line: 180
+Warning (10230): Verilog HDL assignment warning at display.v(173): truncated value with size 32 to match size of target (3) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 173
+Info (12128): Elaborating entity "binary_to_ascii_decimal" for hierarchy "display:DISPLAY|binary_to_ascii_decimal:BAL" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 102
 Warning (10230): Verilog HDL assignment warning at bin32_to_ascii8.v(18): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
-Info (12128): Elaborating entity "bin6_to_bcd" for hierarchy "display:DISPLAY|bin6_to_bcd:TB" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 108
+Info (12128): Elaborating entity "bin6_to_bcd" for hierarchy "display:DISPLAY|bin6_to_bcd:TB" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 107
 Warning (10230): Verilog HDL assignment warning at helpers.v(75): truncated value with size 6 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 75
 Warning (10230): Verilog HDL assignment warning at helpers.v(76): truncated value with size 6 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 76
-Info (12128): Elaborating entity "text_draw" for hierarchy "display:DISPLAY|text_draw:TXT" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 203
+Info (12128): Elaborating entity "text_draw" for hierarchy "display:DISPLAY|text_draw:TXT" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 202
 Warning (10230): Verilog HDL assignment warning at text_draw.v(75): truncated value with size 8 to match size of target (6) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/text_draw.v Line: 75
 Warning (10230): Verilog HDL assignment warning at text_draw.v(81): truncated value with size 32 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/text_draw.v Line: 81
 Warning (10230): Verilog HDL assignment warning at text_draw.v(82): truncated value with size 32 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/text_draw.v Line: 82
@@ -3975,18 +3966,18 @@ Info (12133): Instantiated megafunction "display:DISPLAY|text_draw:TXT|object_me
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_1tg1.tdf
     Info (12023): Found entity 1: altsyncram_1tg1 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_1tg1.tdf Line: 27
 Info (12128): Elaborating entity "altsyncram_1tg1" for hierarchy "display:DISPLAY|text_draw:TXT|object_mem:FONT|altsyncram:altsyncram_component|altsyncram_1tg1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "ball_draw" for hierarchy "display:DISPLAY|ball_draw:BD" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 229
+Info (12128): Elaborating entity "ball_draw" for hierarchy "display:DISPLAY|ball_draw:BD" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 227
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(65): truncated value with size 32 to match size of target (10) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 65
 Warning (10230): Verilog HDL assignment warning at ball_draw.v(66): truncated value with size 32 to match size of target (10) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 66
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(67): truncated value with size 32 to match size of target (10) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 67
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(142): truncated value with size 32 to match size of target (9) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 142
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(143): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 143
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(823): truncated value with size 32 to match size of target (6) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 823
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(829): truncated value with size 32 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 829
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(830): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 830
-Warning (10230): Verilog HDL assignment warning at ball_draw.v(833): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 833
-Info (12128): Elaborating entity "hex7seg" for hierarchy "display:DISPLAY|ball_draw:BD|hex7seg:H0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 39
-Info (12128): Elaborating entity "vga_address_translator" for hierarchy "display:DISPLAY|ball_draw:BD|vga_address_translator:U1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 153
-Info (12128): Elaborating entity "object_mem" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 159
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(141): truncated value with size 32 to match size of target (9) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 141
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(142): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 142
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(822): truncated value with size 32 to match size of target (6) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 822
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(828): truncated value with size 32 to match size of target (4) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 828
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(829): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 829
+Warning (10230): Verilog HDL assignment warning at ball_draw.v(832): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 832
+Info (12128): Elaborating entity "hex7seg" for hierarchy "display:DISPLAY|ball_draw:BD|hex7seg:H0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 38
+Info (12128): Elaborating entity "vga_address_translator" for hierarchy "display:DISPLAY|ball_draw:BD|vga_address_translator:U1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 152
+Info (12128): Elaborating entity "object_mem" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 158
 Info (12128): Elaborating entity "altsyncram" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
 Info (12130): Elaborated megafunction instantiation "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
 Info (12133): Instantiated megafunction "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
@@ -4007,13 +3998,14 @@ Info (12133): Instantiated megafunction "display:DISPLAY|ball_draw:BD|object_mem
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_fdh1.tdf
     Info (12023): Found entity 1: altsyncram_fdh1 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_fdh1.tdf Line: 31
 Info (12128): Elaborating entity "altsyncram_fdh1" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component|altsyncram_fdh1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Critical Warning (127005): Memory depth (131072) in the design file differs from memory depth (76800) in the Memory Initialization File "C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/roulette_320_9.mif" -- setting initial value for remaining addresses to 0 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_m2a.tdf
     Info (12023): Found entity 1: decode_m2a File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/decode_m2a.tdf Line: 22
 Info (12128): Elaborating entity "decode_m2a" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component|altsyncram_fdh1:auto_generated|decode_m2a:rden_decode" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_fdh1.tdf Line: 39
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_ehb.tdf
     Info (12023): Found entity 1: mux_ehb File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/mux_ehb.tdf Line: 22
 Info (12128): Elaborating entity "mux_ehb" for hierarchy "display:DISPLAY|ball_draw:BD|object_mem:U2|altsyncram:altsyncram_component|altsyncram_fdh1:auto_generated|mux_ehb:mux2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_fdh1.tdf Line: 40
-Info (12128): Elaborating entity "game_end" for hierarchy "display:DISPLAY|game_end:GE" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 240
+Info (12128): Elaborating entity "game_end" for hierarchy "display:DISPLAY|game_end:GE" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 238
 Warning (10036): Verilog HDL or VHDL warning at game_end.v(30): object "screen" assigned a value but never read File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/game_end.v Line: 30
 Warning (10230): Verilog HDL assignment warning at game_end.v(53): truncated value with size 32 to match size of target (8) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/game_end.v Line: 53
 Warning (10230): Verilog HDL assignment warning at game_end.v(56): truncated value with size 32 to match size of target (9) File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/game_end.v Line: 56
@@ -4039,7 +4031,6 @@ Info (12133): Instantiated megafunction "display:DISPLAY|game_end:GE|object_mem:
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_teh1.tdf
     Info (12023): Found entity 1: altsyncram_teh1 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_teh1.tdf Line: 31
 Info (12128): Elaborating entity "altsyncram_teh1" for hierarchy "display:DISPLAY|game_end:GE|object_mem:OBJ_LOSE|altsyncram:altsyncram_component|altsyncram_teh1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Critical Warning (127005): Memory depth (131072) in the design file differs from memory depth (76800) in the Memory Initialization File "C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/game_lose_320_4.mif" -- setting initial value for remaining addresses to 0 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_9hb.tdf
     Info (12023): Found entity 1: mux_9hb File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/mux_9hb.tdf Line: 22
 Info (12128): Elaborating entity "mux_9hb" for hierarchy "display:DISPLAY|game_end:GE|object_mem:OBJ_LOSE|altsyncram:altsyncram_component|altsyncram_teh1:auto_generated|mux_9hb:mux2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_teh1.tdf Line: 40
@@ -4064,9 +4055,8 @@ Info (12133): Instantiated megafunction "display:DISPLAY|game_end:GE|object_mem:
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_obh1.tdf
     Info (12023): Found entity 1: altsyncram_obh1 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/altsyncram_obh1.tdf Line: 31
 Info (12128): Elaborating entity "altsyncram_obh1" for hierarchy "display:DISPLAY|game_end:GE|object_mem:OBJ_WIN|altsyncram:altsyncram_component|altsyncram_obh1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Critical Warning (127005): Memory depth (131072) in the design file differs from memory depth (76800) in the Memory Initialization File "C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/MIF/game_win_320_4.mif" -- setting initial value for remaining addresses to 0 File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/object_mem.v Line: 36
 Info (12128): Elaborating entity "palette" for hierarchy "display:DISPLAY|game_end:GE|palette:PAL" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/game_end.v Line: 102
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "display:DISPLAY|vga_adapter:VGA" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 262
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "display:DISPLAY|vga_adapter:VGA" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/display.v Line: 260
 Info (12128): Elaborating entity "altsyncram" for hierarchy "display:DISPLAY|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/vga_adapter.v Line: 151
 Info (12130): Elaborated megafunction instantiation "display:DISPLAY|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/vga_adapter.v Line: 151
 Info (12133): Instantiated megafunction "display:DISPLAY|vga_adapter:VGA|altsyncram:VideoMemory" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/vga_adapter.v Line: 151
@@ -4117,14 +4107,14 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/altp
 Info (12128): Elaborating entity "altpll_80u" for hierarchy "display:DISPLAY|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
 Info (12128): Elaborating entity "vga_controller" for hierarchy "display:DISPLAY|vga_adapter:VGA|vga_controller:controller" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/vga_adapter.v Line: 188
 Info (276014): Found 1 instances of uninferred RAM logic
-    Info (276007): RAM logic "display:DISPLAY|ball_draw:BD|Ram1" is uninferred due to asynchronous read logic File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 195
+    Info (276007): RAM logic "display:DISPLAY|ball_draw:BD|Ram1" is uninferred due to asynchronous read logic File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 194
 Info (278001): Inferred 65 megafunctions from design logic
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|ball_draw:BD|bin6_to_bcd:B1|Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 76
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|ball_draw:BD|bin6_to_bcd:B1|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 75
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Div1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Mod2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Div1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 222
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Div1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 220
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:TAM|Div1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:TAM|Mod2" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
@@ -4142,7 +4132,7 @@ Info (278001): Inferred 65 megafunctions from design logic
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Mod3" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Mod1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:TAM|Mod1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 203
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "keyboard:keys|Keyboard_Command_FSM:Command_FSM|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 201
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Mod1" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Div3" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:BAL|Div4" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
@@ -4182,7 +4172,7 @@ Info (278001): Inferred 65 megafunctions from design logic
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Mod8" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Div8" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 19
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|binary_to_ascii_decimal:WAG|Mod9" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/bin32_to_ascii8.v Line: 18
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|ball_draw:BD|Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 798
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "display:DISPLAY|ball_draw:BD|Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 797
     Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "roulette_game_fsm:game|Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/roulette_game_fsm.v Line: 167
 Info (12130): Elaborated megafunction instantiation "display:DISPLAY|ball_draw:BD|bin6_to_bcd:B1|lpm_divide:Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 76
 Info (12133): Instantiated megafunction "display:DISPLAY|ball_draw:BD|bin6_to_bcd:B1|lpm_divide:Mod0" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/helpers.v Line: 76
@@ -4224,14 +4214,14 @@ Info (12133): Instantiated megafunction "display:DISPLAY|binary_to_ascii_decimal
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
 Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_l3m.tdf
     Info (12023): Found entity 1: lpm_divide_l3m File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/Quartus/db/lpm_divide_l3m.tdf Line: 24
-Info (12130): Elaborated megafunction instantiation "keyboard:keys|Keyboard_Command_FSM:Command_FSM|lpm_divide:Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 203
-Info (12133): Instantiated megafunction "keyboard:keys|Keyboard_Command_FSM:Command_FSM|lpm_divide:Div0" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 203
+Info (12130): Elaborated megafunction instantiation "keyboard:keys|Keyboard_Command_FSM:Command_FSM|lpm_divide:Div0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 201
+Info (12133): Instantiated megafunction "keyboard:keys|Keyboard_Command_FSM:Command_FSM|lpm_divide:Div0" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/keyboard/Keyboard_Command_FSM.v Line: 201
     Info (12134): Parameter "LPM_WIDTHN" = "6"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
     Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
-Info (12130): Elaborated megafunction instantiation "display:DISPLAY|ball_draw:BD|lpm_divide:Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 798
-Info (12133): Instantiated megafunction "display:DISPLAY|ball_draw:BD|lpm_divide:Mod0" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 798
+Info (12130): Elaborated megafunction instantiation "display:DISPLAY|ball_draw:BD|lpm_divide:Mod0" File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 797
+Info (12133): Instantiated megafunction "display:DISPLAY|ball_draw:BD|lpm_divide:Mod0" with the following parameter: File: C:/Users/kaiyu/Documents/GitHub/Roulette_Wheel/vga/ball_draw.v Line: 797
     Info (12134): Parameter "LPM_WIDTHN" = "32"
     Info (12134): Parameter "LPM_WIDTHD" = "2"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -4866,11 +4856,11 @@ Info (21057): Implemented 18264 device resources after synthesis - the final res
     Info (21064): Implemented 363 RAM segments
     Info (21065): Implemented 1 PLLs
     Info (21062): Implemented 3 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 624 warnings
-    Info: Peak virtual memory: 5163 megabytes
-    Info: Processing ended: Tue Dec 01 19:25:41 2026
-    Info: Elapsed time: 00:00:28
-    Info: Total CPU time (on all processors): 00:00:35
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 623 warnings
+    Info: Peak virtual memory: 5093 megabytes
+    Info: Processing ended: Tue Dec 01 22:27:24 2026
+    Info: Elapsed time: 00:00:24
+    Info: Total CPU time (on all processors): 00:00:33
 
 
 +------------------------------------------+

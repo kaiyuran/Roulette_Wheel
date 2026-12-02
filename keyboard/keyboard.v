@@ -2,7 +2,6 @@
 module keyboard (
     // Inputs
     input CLOCK_50,
-    input [3:0] SW,
 
     // Bidirectionals
     inout PS2_CLK,
@@ -16,40 +15,9 @@ module keyboard (
     output [31:0] bet_amount,
     output [ 5:0] selected_number,
     output [31:0] player_name,
-    output [ 1:0] typing_kind,
-    output [ 2:0] typing_name_length
-
-    // Outputs
-    // output [6:0] HEX0,
-    // output [6:0] HEX1,
-    // output [6:0] HEX2,
-    // output [6:0] HEX3,
-    // output [6:0] HEX4,
-    // output [6:0] HEX5
-
+    output [ 1:0] typing_kind
 
 );
-
-    /*****************************************************************************
- *                           Parameter Declarations                          *
- *****************************************************************************/
-
-
-    /*****************************************************************************
- *                             Port Declarations                             *
- *****************************************************************************/
-
-    // Inputs
-
-
-    // Bidirectionals
-
-
-    // Outputs
-
-    /*****************************************************************************
- *                            Parameter Declarations                         *
- *****************************************************************************/
 
     //Keyboard Key Codes
     parameter [7:0]
@@ -115,31 +83,6 @@ module keyboard (
     reg  [7:0] last_data_received;
     reg        unique_key_pressed;
 
-
-    // Fsm IO
-
-
-    // wire        reset;
-    // wire        command_valid;
-    // wire [ 2:0] command_type;
-    // wire [31:0] bet_amount;
-    // wire [ 5:0] selected_number;
-    // wire [31:0] player_name;
-
-    // wire [6:0] bet_hex0, bet_hex1, bet_hex2, bet_hex3, bet_hex4, bet_hex5;
-    // wire [6:0] num_hex0, num_hex1;
-    // wire [6:0] name_char0, name_char1, name_char2, name_char3;
-    // reg [6:0] hex0_mux, hex1_mux, hex2_mux, hex3_mux, hex4_mux, hex5_mux;
-
-    // SW = 0 resets the keyboard logic.
-    // assign HEX0  = hex0_mux;
-    // assign HEX1  = hex1_mux;
-    // assign HEX2  = hex2_mux;
-    // assign HEX3  = hex3_mux;
-    // assign HEX4  = hex4_mux;
-    // assign HEX5  = hex5_mux;
-
-
     /*****************************************************************************
  *                         Finite State Machine(s)                           *
  *****************************************************************************/
@@ -154,64 +97,8 @@ module keyboard (
         .bet_amount(bet_amount),
         .selected_number(selected_number),
         .player_name(player_name),
-        .typing_kind(typing_kind),
-        .typing_name_length(typing_name_length)
+        .typing_kind(typing_kind)
     );
-
-    /*
-    // verilog_format: off
-    // SW = 1: Bet amount in hex
-    hex_to_7seg Bet0 (bet_amount[ 3: 0], bet_hex0);
-    hex_to_7seg Bet1 (bet_amount[ 7: 4], bet_hex1);
-    hex_to_7seg Bet2 (bet_amount[11: 8], bet_hex2);
-    hex_to_7seg Bet3 (bet_amount[15:12], bet_hex3);
-    hex_to_7seg Bet4 (bet_amount[19:16], bet_hex4);
-    hex_to_7seg Bet5 (bet_amount[23:20], bet_hex5);
-
-    // SW = 2: Selected number in hex
-    hex_to_7seg Number0 (selected_number[ 3: 0], num_hex0);
-    hex_to_7seg Number1 ({3'b0, selected_number[4]}, num_hex1);
-
-    // SW = 3: Player name in ASCII
-    displayAscii Name0 (player_name[ 7: 0],name_char0);
-    displayAscii Name1 (player_name[15: 8],name_char1);
-    displayAscii Name2 (player_name[23:16],name_char2);
-    displayAscii Name3 (player_name[31:24],name_char3);
-
-    // Display selector. SW = 0 is reset; unused switch values blank the HEXs.
-    always @(*) begin
-
-        //reset all hex displays
-        hex0_mux = 7'b1111111;
-        hex1_mux = 7'b1111111;
-        hex2_mux = 7'b1111111;
-        hex3_mux = 7'b1111111;
-        hex4_mux = 7'b1111111;
-        hex5_mux = 7'b1111111;
-
-        case (SW)
-            4'd1: begin
-                hex0_mux = bet_hex0;
-                hex1_mux = bet_hex1;
-                hex2_mux = bet_hex2;
-                hex3_mux = bet_hex3;
-                hex4_mux = bet_hex4;
-                hex5_mux = bet_hex5;
-            end
-            4'd2: begin
-                hex0_mux = num_hex0;
-                hex1_mux = num_hex1;
-            end
-            4'd3: begin
-                hex0_mux = name_char0;
-                hex1_mux = name_char1;
-                hex2_mux = name_char2;
-                hex3_mux = name_char3;
-            end
-        endcase
-    end
-*/
-
 
     // only pulses unique_key_pressed for one clock cycle when a key is released, and stores the released key's code in last_data_received
     always @(posedge CLOCK_50) begin
@@ -233,6 +120,10 @@ module keyboard (
             end
         end
     end
+
+    /*****************************************************************************
+ *                              Internal Modules                             *
+ *****************************************************************************/
 
     PS2_Controller PS2 (
         // Inputs

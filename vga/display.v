@@ -1,6 +1,5 @@
 module display (
     input wire CLOCK_50,
-    input wire [9:0] SW,
     input wire [3:0] KEY,
     output wire [6:0] HEX5,
     output wire [6:0] HEX4,
@@ -209,7 +208,6 @@ module display (
     ball_draw BD (
         .CLOCK_50(CLOCK_50),
         .Resetn(Resetn),
-        .SW(SW),
         .KEY({KEY[3], KEY[2], KEY[1] | game_over, KEY[0]}),
         .HEX5(HEX5),
         .HEX4(HEX4),

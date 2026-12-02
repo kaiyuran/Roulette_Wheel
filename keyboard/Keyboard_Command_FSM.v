@@ -21,8 +21,7 @@ module Keyboard_Command_FSM (
     output reg  [31:0] bet_amount,
     output reg  [ 5:0] selected_number,
     output reg  [31:0] player_name,
-    output wire [ 1:0] typing_kind,
-    output wire [ 2:0] typing_name_length
+    output wire [ 1:0] typing_kind
 );
 
     parameter [7:0]
@@ -59,7 +58,6 @@ module Keyboard_Command_FSM (
     assign typing_kind = (state == STATE_BET_AMOUNT) ? 2'd1 :
                          (state == STATE_NUMBER_BET) ? 2'd2 :
                          (state == STATE_ENTER_NAME) ? 2'd3 : 2'd0;
-    assign typing_name_length = player_name_tick;
 
     reg  [2:0] player_name_tick;  // Tick counter for player name max 4
     reg        number_started;

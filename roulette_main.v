@@ -34,7 +34,6 @@ module roulette_main (
     wire [5:0] selected_number;
 
     wire [1:0] typing_kind;
-    wire [2:0] typing_name_length;
 
     // Temporary values for the future typing display
     wire [31:0] typing_amount = bet_amount;
@@ -61,7 +60,6 @@ module roulette_main (
     // Keyboard
     keyboard keys (
         .CLOCK_50(CLOCK_50),
-        .SW(SW[3:0]),
 
         .PS2_CLK(PS2_CLK),
         .PS2_DAT(PS2_DAT),
@@ -74,8 +72,7 @@ module roulette_main (
         .selected_number(selected_number),
         .player_name(player_name),
 
-        .typing_kind(typing_kind),
-        .typing_name_length(typing_name_length)
+        .typing_kind(typing_kind)
     );
 
     // Random number generator
@@ -142,7 +139,6 @@ module roulette_main (
     // Display
     display DISPLAY (
         .CLOCK_50(CLOCK_50),
-        .SW(SW),
         .KEY(KEY),
 
         // For spinning the wheel, spinning is trigger to start, spin done is trigger that it finished
