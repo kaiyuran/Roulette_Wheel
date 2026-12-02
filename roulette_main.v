@@ -6,7 +6,7 @@ module roulette_main (
     inout wire PS2_CLK,
     inout wire PS2_DAT,
 
-    output wire [9:0] LEDR,
+    // output wire [9:0] LEDR,
 
     output wire [7:0] VGA_R,
     output wire [7:0] VGA_G,
@@ -99,7 +99,7 @@ module roulette_main (
     wire invalid_bet;
     wire result_valid;
     wire player_won;
-    wire [1:0] gameWinState; // 0 = playing, 1 = lose, 2 = win
+    wire [1:0] gameWinState;  // 0 = playing, 1 = lose, 2 = win
     wire spinning;
 
     // Driven by the wheel display when its animation finishes.
@@ -136,8 +136,8 @@ module roulette_main (
         .spinning(spinning)
     );
 
-    // Debug output on ledr
-    assign LEDR = {invalid_bet, result_valid, player_won, spinning, winning_number};
+    // // Debug output on ledr
+    // assign LEDR = {invalid_bet, result_valid, player_won, spinning, winning_number};
 
     // Display
     display DISPLAY (
