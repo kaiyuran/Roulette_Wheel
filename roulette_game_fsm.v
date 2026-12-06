@@ -31,7 +31,7 @@ module roulette_game_fsm (
     output reg invalid_bet,
     output reg result_valid,
     output reg player_won,
-    output reg [1:0] gameWinState, // 0 = playing, 1 = win, 2 = lose
+    output reg [1:0] gameWinState,  // 0 = playing, 1 = win, 2 = lose
 
     // One-clock-cycle pulse to start the wheel
     output reg spinning
@@ -48,7 +48,7 @@ module roulette_game_fsm (
     parameter [ 5:0] MAX_NUMBER  = 6'd36;
 
     parameter [31:0] MAX_BALANCE = 32'hFFFFFFFF;
-    parameter [31:0] WIN_BALANCE = 32'd2000;
+    parameter [31:0] WIN_BALANCE = 32'd200000;
 
     reg [1:0] state;
     reg [1:0] next_state;
@@ -189,10 +189,8 @@ module roulette_game_fsm (
 
             GAME_OVER: begin
                 // Check the updated balance after PAY. Hold here when finished.
-                if (balance == 32'd0 || balance > WIN_BALANCE)
-                    next_state = GAME_OVER;
-                else
-                    next_state = WAIT_BET;
+                if (balance == 32'd0 || balance > WIN_BALANCE) next_state = GAME_OVER;
+                else next_state = WAIT_BET;
             end
 
             default: begin
@@ -269,12 +267,9 @@ module roulette_game_fsm (
                 end
 
                 GAME_OVER: begin
-                    if (balance == 32'd0)
-                        gameWinState <= 2'd1;
-                    else if (balance > WIN_BALANCE)
-                        gameWinState <= 2'd2;
-                    else
-                        gameWinState <= 2'd0;
+                    if (balance == 32'd0) gameWinState <= 2'd1;
+                    else if (balance > WIN_BALANCE) gameWinState <= 2'd2;
+                    else gameWinState <= 2'd0;
                 end
 
                 PAY: begin
