@@ -25,6 +25,7 @@ add wave -noupdate -label balance -radix unsigned /testbench/balance
 add wave -noupdate -label isRed /testbench/U1/isRed
 add wave -noupdate -label win /testbench/U1/win
 add wave -noupdate -label player_won /testbench/player_won
+add wave -noupdate -label gameWinState -radix unsigned /testbench/gameWinState
 add wave -noupdate -label result_valid /testbench/result_valid
 add wave -noupdate -label invalid_bet /testbench/invalid_bet
 TreeUpdate [SetDefaultTree]

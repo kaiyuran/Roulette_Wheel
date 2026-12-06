@@ -36,6 +36,7 @@ module testbench ();
     wire result_valid;
     wire player_won;
     wire spinning;
+    wire [1:0] gameWinState;
 
 
     // ------------------------------------------------------------
@@ -199,6 +200,7 @@ module testbench ();
     roulette_game_fsm U1 (
         .CLOCK_50(CLOCK_50),
         .reset(reset),
+        .SW(10'd0),
 
         .command_valid(command_valid),
         .command_type(command_type),
@@ -220,6 +222,7 @@ module testbench ();
         .invalid_bet(invalid_bet),
         .result_valid(result_valid),
         .player_won(player_won),
+        .gameWinState(gameWinState),
         .spinning(spinning)
     );
 
